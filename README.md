@@ -1,4 +1,6 @@
-# Traspaso de viviendas · Supply (prototipo)
+<p align="center">
+<img src="docs/readme/hero.svg" width="100%" alt="handover-demo: prototipo de una ficha de vivienda para Supply con campos obligatorios por etapa (Lead, Cualificación, Visita, Oferta, Firma) que bloquea la firma si falta un dato crítico y genera el traspaso a reformas.">
+</p>
 
 Prototipo funcional de una **ficha de vivienda única** para el equipo de Supply de una proptech de inversión inmobiliaria.
 
