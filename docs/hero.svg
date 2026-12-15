@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="hero-titulo hero-desc">
+  <title id="hero-titulo">handover-demo</title>
+  <desc id="hero-desc">Prototipo que bloquea el avance de registros incompletos y automatiza el handover a reformas al firmar. Demo con datos ficticios.</desc>
+  <style>
+    .display { font-family: Syne, "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .texto { font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  </style>
+  <rect width="1200" height="400" rx="18" fill="#0b0b0b"/>
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="17.5" fill="none" stroke="#f2ede6" stroke-opacity="0.14"/>
+
+  <!-- Etiqueta: deja claro que es un prototipo -->
+  <rect x="64" y="56" width="214" height="32" rx="16" fill="none" stroke="#d9a441" stroke-opacity="0.6"/>
+  <circle cx="84" cy="72" r="4" fill="#d9a441"/>
+  <text x="98" y="77" class="texto" font-size="14" font-weight="600" letter-spacing="1.4" fill="#d9a441">PROTOTIPO · DEMO</text>
+
+  <text x="60" y="186" class="display" font-size="92" font-weight="700" letter-spacing="-1.5" fill="#f2ede6">handover-demo</text>
+  <rect x="64" y="214" width="56" height="4" rx="2" fill="#d9a441"/>
+
+  <text class="texto" font-size="25" fill="#f2ede6">
+    <tspan x="64" y="266">Prototipo que bloquea el avance de registros incompletos</tspan>
+    <tspan x="64" y="300" fill-opacity="0.72">y automatiza el handover a reformas al firmar.</tspan>
+  </text>
+
+  <!-- Flujo: etapas de Supply y traspaso a Reformas -->
+  <line x1="64" y1="331.5" x2="1136" y2="331.5" stroke="#f2ede6" stroke-opacity="0.14"/>
+  <text x="64" y="362" class="texto" font-size="15" fill="#a39d94">Lead  ·  Cualificación  ·  Visita  ·  Oferta  ·  Firma  <tspan fill="#d9a441">→  Reformas</tspan></text>
+  <text x="1136" y="362" class="texto" font-size="15" fill="#a39d94" text-anchor="end">Next.js · datos ficticios en el navegador</text>
+</svg>

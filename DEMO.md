@@ -12,19 +12,19 @@
 
 ### 1. Abrir la vivienda en Oferta · ~15 s
 
-**Haz:** en el **Embudo**, señala la columna **Oferta**. La primera tarjeta es **Calle de Bravo Murillo 241, 5º D** (Tetuán): progreso «2/4» (un trazo azul por campo obligatorio; cuando la ficha está completa, los trazos pasan a azul marino) y aviso «Faltan 2 campos». Haz clic en ella.
+**Haz:** en el **Embudo**, señala la columna **Oferta**. La primera tarjeta es **Calle de Bravo Murillo 241, 5º D** (Tetuán): progreso «2/4» (un trazo ámbar por campo obligatorio; cuando la ficha está completa, los trazos pasan a verde salvia) y aviso «Faltan 2 campos». Haz clic en ella.
 
 **Di:** «Este es el embudo de Supply. Cada tarjeta enseña qué parte de su ficha está completa. Esta vivienda está en Oferta y tiene datos pendientes.»
 
 ### 2. Ver que no deja avanzar y qué falta · ~20 s
 
-**Haz:** en la ficha, señala a la izquierda la línea de tiempo de etapas (completadas con check marino, la actual en azul, las bloqueadas en gris) y a la derecha el panel «Siguiente paso»: la cifra grande «2», el botón **Avanzar a Firma** deshabilitado y la lista «Para avanzar falta»: *Alcance estimado de la reforma* y *Coste estimado de la reforma*.
+**Haz:** en la ficha, señala a la izquierda la línea de tiempo de etapas (completadas con check salvia, la actual en ámbar, las bloqueadas en gris) y a la derecha el panel «Siguiente paso»: la cifra grande «2», el botón **Avanzar a Firma** deshabilitado y la lista «Para avanzar falta»: *Alcance estimado de la reforma* y *Coste estimado de la reforma*.
 
 **Di:** «El botón está bloqueado y dice exactamente qué falta: justo los dos datos que hoy le llegan vacíos a reformas.»
 
 ### 3. Completarlo · ~20 s
 
-**Haz:** pulsa *Coste estimado de la reforma* en la lista: la página salta al campo y lo resalta un momento en azul. Selecciona las partidas **Cocina**, **Baños**, **Electricidad** y **Pintura**, y escribe `28.000` en el coste. Mientras completas, los trazos de progreso se rellenan y el contador baja; con el último dato, el panel cambia a «Todo listo» con un check. (Si quieres enseñar la validación en tiempo real, escribe antes `abc` y verás el error en rojo.)
+**Haz:** pulsa *Coste estimado de la reforma* en la lista: la página salta al campo y lo resalta un momento en ámbar. Selecciona las partidas **Cocina**, **Baños**, **Electricidad** y **Pintura**, y escribe `28.000` en el coste. Mientras completas, los trazos de progreso se rellenan y el contador baja; con el último dato, el panel cambia a «Todo listo» con un check. (Si quieres enseñar la validación en tiempo real, escribe antes `abc` y verás el error en rojo.)
 
 **Di:** «Cada campo se valida mientras se escribe: números, mínimos de fotos, coherencia entre m² útiles y construidos...»
 
@@ -59,7 +59,7 @@ Pulsa **Firmar y enviar a reformas**. La página sube al inicio y aparece el est
 
 ## Si sobra tiempo: modo piloto
 
-Activa **Modo piloto** en la barra lateral (en móvil, en el menú «⋯»), abre la vivienda de **Calle de la Oca** (Lead) y enseña que el botón pasa a ámbar: deja avanzar, pero registra los campos pendientes en el historial. «Para desplegarlo sin frenar al equipo: primero medimos, luego bloqueamos.»
+Activa **Modo piloto** en la barra lateral (en móvil, en el menú «⋯»), abre la vivienda de **Calle de la Oca** (Lead) y enseña que el botón pasa a naranja: deja avanzar, pero registra los campos pendientes en el historial. «Para desplegarlo sin frenar al equipo: primero medimos, luego bloqueamos.»
 
 ## Plan B
 

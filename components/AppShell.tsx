@@ -114,14 +114,14 @@ function BotonReiniciar({ onClick }: { onClick: () => void }) {
   );
 }
 
-/** Marca: símbolo azul (casa con flecha de traspaso) + «Traspaso · Supply». */
+/** Marca: símbolo en el acento (casa con flecha de traspaso) + «Traspaso · Supply». */
 function Marca({ compacta = false }: { compacta?: boolean }) {
   return (
     <Link href="/" className="inline-flex items-center gap-2 rounded-lg whitespace-nowrap" aria-label="Traspaso · Supply, ir al embudo">
       <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
         <rect width="32" height="32" rx="8" className="fill-azul" />
-        <path d="M8.5 14.5 16 8.5l7.5 6V23.5h-15z" fill="none" stroke="white" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M12.5 18.5h7m-2.5-2.5 2.5 2.5-2.5 2.5" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8.5 14.5 16 8.5l7.5 6V23.5h-15z" fill="none" stroke="var(--color-negro)" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M12.5 18.5h7m-2.5-2.5 2.5 2.5-2.5 2.5" fill="none" stroke="var(--color-negro)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className={`items-baseline gap-1.5 ${compacta ? "hidden sm:inline-flex" : "inline-flex"}`}>
         <span className="font-display text-[18px] leading-none font-semibold tracking-[-0.01em] text-white">Traspaso</span>
