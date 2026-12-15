@@ -2,37 +2,50 @@
 
 @theme {
   /*
-   * Paleta (la misma familia que la presentación: negros, blancos, grises y azul).
-   * Cada color se usa por su significado, nunca «a mano» en un componente:
-   *   azul    → lo que pide acción o atención (botón principal, campos que faltan, «Siguiente paso»,
-   *             pestaña activa, cifras clave)
-   *   marino  → completo / aceptado, siempre junto a un icono de check
+   * Sistema común (ver .design/DESIGN.md): fondo negro, tinta crema, un solo acento ámbar,
+   * trazos de 1 px en crema al 14 % y radio de 18 px en contenedores.
+   *
+   * Los nombres de los tokens se mantienen (azul, marino…) para no tocar los componentes;
+   * lo que cambia es su valor. Cada color se sigue usando por su significado:
+   *   azul    → acento ámbar: lo que pide acción o atención (botón principal, campos que faltan,
+   *             «Siguiente paso», pestaña activa, cifras clave)
+   *   marino  → completo / aceptado (salvia), siempre junto a un icono de check
    *   error   → solo mensajes de campo inválido
-   *   piloto  → solo el modo piloto
+   *   piloto  → solo el modo piloto (naranja, distinto del acento)
+   * Contrastes medidos sobre --color-superficie salvo que se indique.
    */
-  --color-tinta: #0b1220; /* texto principal y superficies oscuras */
-  --color-tinta-2: #1e293b; /* divisores y relieves sobre oscuro */
-  --color-pizarra: #334155; /* texto de apoyo con peso */
-  --color-fondo: #f4f6f9; /* fondo de la app */
-  --color-fondo-2: #ecf0f5; /* fondo secundario: columnas, pistas, estados deshabilitados */
-  --color-superficie: #ffffff; /* tarjetas y paneles */
-  --color-borde: #e2e8f0;
-  --color-borde-fuerte: #cbd5e1;
-  --color-secundario: #64748b; /* texto secundario sobre superficie blanca (4,8:1) */
-  /* #64748B no llega a AA sobre los fondos grises (4,4:1 y 4,2:1): este tono sí (5,7:1 y 5,4:1) */
-  --color-secundario-fondo: #556275;
+  --color-negro: #0b0b0b;
+  --color-crema: #f2ede6;
+  --color-ambar: #d9a441;
 
-  --color-azul: #2563eb;
-  --color-azul-hover: #1d4ed8; /* también texto azul sobre azul claro (5,4:1) */
-  --color-azul-claro: #dbe7fe;
-  --color-marino: #1e3a8a;
-  --color-error: #dc2626;
-  --color-piloto: #b45309;
-  --color-piloto-claro: #fef3c7;
+  --color-tinta: #f2ede6; /* texto principal (15,8:1); en .sobre-oscuro pasa a ser el panel */
+  --color-tinta-2: #262523; /* divisores y relieves sobre paneles */
+  --color-pizarra: #d3ccc2; /* texto de apoyo con peso (11,6:1) */
+  --color-fondo: #0b0b0b; /* fondo de la app */
+  --color-fondo-2: #1d1c1b; /* fondo secundario: columnas, pistas, hover, deshabilitados */
+  --color-superficie: #141414; /* tarjetas y paneles */
+  --color-borde: rgb(242 237 230 / 0.14); /* trazo 1 px del sistema */
+  --color-borde-fuerte: rgb(242 237 230 / 0.26); /* campos de formulario y pistas */
+  --color-secundario: #a39d94; /* texto secundario (6,9:1; 6,3:1 sobre fondo-2) */
+  --color-secundario-fondo: #a39d94; /* mismo tono: ya cumple AA sobre fondo y fondo-2 */
 
-  --shadow-suave: 0 1px 2px rgb(11 18 32 / 0.05);
-  --shadow-elevacion: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -6px rgb(11 18 32 / 0.12);
-  --shadow-flotante: 0 2px 6px rgb(11 18 32 / 0.06), 0 24px 48px -12px rgb(11 18 32 / 0.28);
+  --color-azul: #d9a441; /* acento ámbar (8,2:1) */
+  --color-azul-hover: #e8b95f; /* hover del acento; también texto sobre azul-claro (8,4:1) */
+  --color-azul-claro: #2c2416; /* tinte ámbar oscuro para fondos de atención */
+  --color-marino: #7c9a7e; /* completo (5,9:1 como texto; check blanco encima 3,1:1) */
+  --color-error: #f07067; /* 6,3:1 */
+  --color-piloto: #e8834a; /* 6,8:1 */
+  --color-piloto-claro: #2b1b10; /* banda del modo piloto */
+
+  /* Tailwind «white» = tinta crema: el texto claro sobre paneles oscuros sigue el sistema */
+  --color-white: #f2ede6;
+
+  /* Radio de 18 px para contenedores (tarjetas, paneles, diálogos, avisos) */
+  --radius-xl: 18px;
+
+  --shadow-suave: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-elevacion: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -6px rgb(0 0 0 / 0.6);
+  --shadow-flotante: 0 2px 6px rgb(0 0 0 / 0.5), 0 24px 48px -12px rgb(0 0 0 / 0.75);
 
   --ease-suave: cubic-bezier(0.2, 0, 0, 1);
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
@@ -40,13 +53,38 @@
 
 /* Las fuentes las carga next/font en <html> (app/layout.tsx) como variables CSS. */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Serif editorial para títulos de página y cifras grandes (casa con el Georgia de la presentación) */
-  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
+  /* Instrument Sans para el texto de la interfaz */
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Syne para títulos de página y cifras grandes */
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+}
+
+/*
+ * Paneles oscuros (barra lateral, cabecera móvil, avisos flotantes): el mismo token tiene aquí
+ * su versión «sobre oscuro». Así los componentes no cambian de clase.
+ */
+.sobre-oscuro {
+  --color-tinta: #111110; /* el panel */
+  --color-pizarra: #3a3835; /* pista del interruptor apagado */
+  --color-azul-claro: #ecc87e; /* icono activo y enlaces (11,8:1) */
+  --color-piloto-claro: #f4c09f; /* texto «Avisa sin bloquear» (11,6:1) */
+}
+
+aside.sobre-oscuro {
+  box-shadow: inset -1px 0 0 var(--color-borde);
+}
+
+header.sobre-oscuro {
+  box-shadow: inset 0 -1px 0 var(--color-borde);
+}
+
+/* Texto sobre rellenos claros (ámbar, naranja piloto, segmento activo en crema): negro del sistema */
+:where(.bg-azul, .bg-piloto, .bg-tinta, .bg-tinta\/75).text-white:not(.sobre-oscuro) {
+  --color-white: var(--color-negro);
 }
 
 html {
@@ -160,6 +198,8 @@ body {
 }
 
 .animar-velo {
+  /* Velo negro (la utilidad bg-tinta/40 sería crema en el tema oscuro) */
+  background-color: rgb(0 0 0 / 0.62);
   animation: velo 160ms ease-out;
 }
 
@@ -255,19 +295,19 @@ body {
   animation: onda 900ms var(--ease-salida) 260ms both;
 }
 
-/* Resalte breve en azul al saltar a un campo desde la lista de pendientes */
+/* Resalte breve en el acento al saltar a un campo desde la lista de pendientes */
 @keyframes destello {
   0% {
     background-color: var(--color-azul-claro);
     box-shadow: 0 0 0 2px var(--color-azul);
   }
   70% {
-    background-color: rgb(219 231 254 / 0.6);
-    box-shadow: 0 0 0 2px rgb(37 99 235 / 0.5);
+    background-color: color-mix(in oklab, var(--color-azul-claro) 60%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-azul) 50%, transparent);
   }
   100% {
     background-color: transparent;
-    box-shadow: 0 0 0 2px rgb(37 99 235 / 0);
+    box-shadow: 0 0 0 2px transparent;
   }
 }
 
@@ -275,14 +315,14 @@ body {
   animation: destello 1.6s var(--ease-suave);
 }
 
-/* Vivienda que acaba de llegar a «Traspasadas»: halo azul que se apaga */
+/* Vivienda que acaba de llegar a «Traspasadas»: halo en el acento que se apaga */
 @keyframes halo {
   0%,
   45% {
-    box-shadow: 0 0 0 2px var(--color-azul), 0 8px 24px -6px rgb(37 99 235 / 0.35);
+    box-shadow: 0 0 0 2px var(--color-azul), 0 8px 24px -6px color-mix(in oklab, var(--color-azul) 35%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 2px rgb(37 99 235 / 0), 0 8px 24px -6px rgb(37 99 235 / 0);
+    box-shadow: 0 0 0 2px transparent, 0 8px 24px -6px transparent;
   }
 }
 
@@ -316,7 +356,7 @@ body {
 
 .esqueleto {
   background-color: var(--color-fondo-2);
-  background-image: linear-gradient(90deg, transparent 25%, rgb(255 255 255 / 0.7) 50%, transparent 75%);
+  background-image: linear-gradient(90deg, transparent 25%, rgb(242 237 230 / 0.06) 50%, transparent 75%);
   background-size: 200% 100%;
   animation: brillo 1.6s linear infinite;
 }

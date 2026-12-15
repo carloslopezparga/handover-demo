@@ -25,7 +25,7 @@ export function NodoEtapa({ estado, numero, conPendientes }: { estado: EstadoPas
     );
   if (estado === "en-curso")
     return (
-      <span className={`${BASE} bg-azul shadow-[0_0_0_4px_var(--color-fondo),0_0_0_7px_rgb(37_99_235/0.18)]`} aria-hidden>
+      <span className={`${BASE} bg-azul shadow-[0_0_0_4px_var(--color-fondo),0_0_0_7px_color-mix(in_oklab,var(--color-azul)_18%,transparent)]`} aria-hidden>
         <span className="size-2 rounded-full bg-white" />
       </span>
     );

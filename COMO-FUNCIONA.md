@@ -25,7 +25,7 @@ public/fotos  Imágenes de ejemplo neutras para las fichas
 | `app/reformas/[id]/page.tsx` | **Detalle de un traspaso**: ficha en solo lectura y botones Aceptar / Devolver. |
 | `app/metricas/page.tsx` | **Panel de métricas**. |
 | `app/layout.tsx` | El "marco" común de todas las pantallas (barra lateral o cabecera en móvil, notificaciones) y las fuentes. |
-| `app/globals.css` | La paleta (tinta, grises y azul) como tokens con nombre por significado, y las animaciones. |
+| `app/globals.css` | La paleta del sistema común (fondo negro, tinta crema y acento ámbar; ver `.design/DESIGN.md`) como tokens con nombre por significado, y las animaciones. |
 | `app/not-found.tsx`, `app/error.tsx` | Mensajes amables si una página no existe o algo falla. |
 
 ### `components/` · las piezas
@@ -74,7 +74,7 @@ Ejemplo, al pulsar **Firmar y enviar a reformas**:
 3. Si está todo (o el modo piloto está encendido), la vivienda pasa a «Traspasada», se apunta en su historial y se crea un **Traspaso** con una copia de la ficha, en estado «Pendiente de revisión».
 4. Aparece la notificación y el traspaso ya está en la bandeja de Reformas.
 
-Si Reformas pulsa **Devolver a Supply**, el traspaso queda como «Devuelto a Supply» con el campo y el comentario, y la vivienda vuelve a **Firma** con una alerta destacada en azul. No se puede volver a firmar hasta que Supply corrija ese campo (o lo marque como revisado).
+Si Reformas pulsa **Devolver a Supply**, el traspaso queda como «Devuelto a Supply» con el campo y el comentario, y la vivienda vuelve a **Firma** con una alerta destacada en ámbar. No se puede volver a firmar hasta que Supply corrija ese campo (o lo marque como revisado).
 
 ## Dónde se configuran los campos obligatorios
 
@@ -93,7 +93,7 @@ La regla de bloqueo es: **para salir de una etapa, tienen que estar completos lo
 
 ## Modo piloto
 
-Es un interruptor en la barra lateral (en móvil, en el menú «⋯» de la cabecera). Encendido, la ficha **avisa en ámbar** de lo que falta pero **deja avanzar**, y apunta en el historial qué campos estaban pendientes. Sirve para introducir la herramienta sin frenar al equipo el primer día y medir cuánto se usa antes de activar el bloqueo real. Por defecto está apagado.
+Es un interruptor en la barra lateral (en móvil, en el menú «⋯» de la cabecera). Encendido, la ficha **avisa en naranja** de lo que falta pero **deja avanzar**, y apunta en el historial qué campos estaban pendientes. Sirve para introducir la herramienta sin frenar al equipo el primer día y medir cuánto se usa antes de activar el bloqueo real. Por defecto está apagado.
 
 ## Cómo se llevaría a producción
 
