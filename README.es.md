@@ -54,6 +54,8 @@ Abre <http://localhost:3000>. Otros scripts de `package.json`:
 
 ## Pantallas
 
+<img src="docs/readme/funnel.webp" alt="Embudo de la demo con viviendas inventadas: una columna por etapa y, en cada tarjeta, cuántos campos obligatorios hay y cuáles faltan" width="100%">
+
 | Pantalla | Ruta | Para qué sirve |
 | --- | --- | --- |
 | Embudo de Supply | `/` | Kanban con una columna por etapa (más «Traspasadas»), progreso de cada ficha y aviso si faltan campos. |

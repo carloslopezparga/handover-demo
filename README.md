@@ -37,6 +37,8 @@ A **pilot mode** switch turns the block into a warning and logs every time someo
 
 ## Screens
 
+<img src="docs/readme/funnel.webp" alt="Supply funnel of the demo with made-up homes: one column per stage, and on each card how many required fields are in and which ones are missing" width="100%">
+
 | Screen | Route | What it is for |
 | --- | --- | --- |
 | Supply funnel | `/` | One column per stage, progress of each record and a warning when fields are missing |
