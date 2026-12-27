@@ -43,12 +43,10 @@ Abre <http://localhost:3000>. Otros scripts de `package.json`:
 
 ## Flujo
 
-| Paso | Quién | Qué pasa |
-| --- | --- | --- |
-| 1. Lead → Oferta | Supply | Cada etapa pide sus campos obligatorios; «Avanzar» se bloquea mientras falte alguno. |
-| 2. Firma | Supply | Con la ficha completa, «Firmar y enviar a reformas» crea el traspaso automáticamente. |
-| 3. Revisión | Reformas | Acepta el traspaso o lo devuelve a Supply indicando el campo y el motivo. |
-| 4. Devolución | Supply | La vivienda vuelve a Firma con el aviso; se corrige y se vuelve a firmar (nuevo traspaso). |
+1. **Lead → Oferta** (Supply). Cada etapa pide sus campos obligatorios; «Avanzar» se bloquea mientras falte alguno.
+2. **Firma** (Supply). Con la ficha completa, «Firmar y enviar a reformas» crea el traspaso automáticamente.
+3. **Revisión** (Reformas). Acepta el traspaso o lo devuelve a Supply indicando el campo y el motivo.
+4. **Devolución** (Supply). La vivienda vuelve a Firma con el aviso; se corrige y se vuelve a firmar (nuevo traspaso).
 
 **Modo piloto** (interruptor de la demo): en lugar de bloquear, avisa y registra en el historial cada avance con campos pendientes. **Reiniciar demo** restaura los datos de ejemplo.
 
@@ -56,13 +54,11 @@ Abre <http://localhost:3000>. Otros scripts de `package.json`:
 
 <img src="docs/readme/funnel.webp" alt="Embudo de la demo con viviendas inventadas: una columna por etapa y, en cada tarjeta, cuántos campos obligatorios hay y cuáles faltan" width="100%">
 
-| Pantalla | Ruta | Para qué sirve |
-| --- | --- | --- |
-| Embudo de Supply | `/` | Kanban con una columna por etapa (más «Traspasadas»), progreso de cada ficha y aviso si faltan campos. |
-| Ficha de vivienda | `/vivienda/[id]` | Etapas con sus campos validados en tiempo real y el panel «Siguiente paso» con lo que falta. |
-| Bandeja de Reformas | `/reformas` | Traspasos con su estado: pendiente de revisión, aceptado o devuelto a Supply. |
-| Detalle del traspaso | `/reformas/[id]` | Ficha completa en solo lectura y acciones «Aceptar» y «Devolver a Supply». |
-| Panel de métricas | `/metricas` | Traspasos completos a la primera, devoluciones, viviendas por etapa y tiempo firma → traspaso. |
+- **Embudo de Supply**, `/`. Kanban con una columna por etapa (más «Traspasadas»), progreso de cada ficha y aviso si faltan campos.
+- **Ficha de vivienda**, `/vivienda/[id]`. Etapas con sus campos validados en tiempo real y el panel «Siguiente paso» con lo que falta.
+- **Bandeja de Reformas**, `/reformas`. Traspasos con su estado: pendiente de revisión, aceptado o devuelto a Supply.
+- **Detalle del traspaso**, `/reformas/[id]`. Ficha completa en solo lectura y acciones «Aceptar» y «Devolver a Supply».
+- **Panel de métricas**, `/metricas`. Traspasos completos a la primera, devoluciones, viviendas por etapa y tiempo firma → traspaso.
 
 ## Cómo guarda los datos
 

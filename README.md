@@ -25,12 +25,12 @@ In a property team, the people who buy a home and the people who renovate it are
 - **Renovations can send it back,** naming the field and the reason. The record returns to signing with the note on it.
 
 ```mermaid
-flowchart LR
-    L[Lead] --> Q[Qualification] --> V[Visit] --> O[Offer] --> S{Signing:<br/>is everything in?}
-    S -- no --> M[List of what is missing] --> S
-    S -- yes --> H[Handover created] --> R{Renovations}
-    R -- accept --> D[Done]
-    R -- return, with a reason --> S
+flowchart TB
+    A["Lead, qualification, visit, offer"] --> S(["Signing: is everything in?"])
+    S -- no --> M["What is missing"] --> S
+    S -- yes --> R(["Renovations review"])
+    R -- return --> S
+    R -- accept --> D["Done"]
 ```
 
 A **pilot mode** switch turns the block into a warning and logs every time someone moves on with gaps.
@@ -39,13 +39,11 @@ A **pilot mode** switch turns the block into a warning and logs every time someo
 
 <img src="docs/readme/funnel.webp" alt="Supply funnel of the demo with made-up homes: one column per stage, and on each card how many required fields are in and which ones are missing" width="100%">
 
-| Screen | Route | What it is for |
-| --- | --- | --- |
-| Supply funnel | `/` | One column per stage, progress of each record and a warning when fields are missing |
-| Property record | `/vivienda/[id]` | Stages with live validation and a panel with the next step |
-| Renovations inbox | `/reformas` | Handovers: to review, accepted or returned |
-| Handover detail | `/reformas/[id]` | The full record, read-only, with *accept* and *return* |
-| Metrics | `/metricas` | Handovers complete at the first try, returns, homes per stage, time from signing to handover |
+- **Supply funnel**, `/`. One column per stage, progress of each record and a warning when fields are missing.
+- **Property record**, `/vivienda/[id]`. Stages with live validation and a panel with the next step.
+- **Renovations inbox**, `/reformas`. Handovers: to review, accepted or returned.
+- **Handover detail**, `/reformas/[id]`. The full record, read-only, with *accept* and *return*.
+- **Metrics**, `/metricas`. Handovers complete at the first try, returns, homes per stage, time from signing to handover.
 
 ## Run it
 
