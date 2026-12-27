@@ -24,14 +24,12 @@ In a property team, the people who buy a home and the people who renovate it are
 - **Signing creates the handover.** Renovations get a full, read-only copy of the record.
 - **Renovations can send it back,** naming the field and the reason. The record returns to signing with the note on it.
 
-```mermaid
-flowchart TB
-    A["Lead, qualification, visit, offer"] --> S(["Signing: is everything in?"])
-    S -- no --> M["What is missing"] --> S
-    S -- yes --> R(["Renovations review"])
-    R -- return --> S
-    R -- accept --> D["Done"]
-```
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/flow-tall-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/readme/flow-tall-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-wide-dark.svg">
+  <img src="docs/readme/flow-wide-light.svg" width="100%" alt="Flow: four stages, from lead to offer, lead to signing. If something is missing, the record shows what, field by field, and goes back to signing. If everything is in, renovations review the record: they accept it and it is done, or return it to signing with a reason.">
+</picture>
 
 A **pilot mode** switch turns the block into a warning and logs every time someone moves on with gaps.
 
