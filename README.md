@@ -26,11 +26,11 @@ In a property team, the people who buy a home and the people who renovate it are
 
 ```mermaid
 flowchart TB
-    A["Lead, qualification, visit, offer"] --> S{"Signing:<br/>is everything in?"}
-    S -- no --> M["List of what is missing"] --> S
-    S -- yes --> H["Handover created"] --> R{"Renovations"}
+    A["Lead, qualification, visit, offer"] --> S(["Signing: is everything in?"])
+    S -- no --> M["What is missing"] --> S
+    S -- yes --> R(["Renovations review"])
+    R -- return --> S
     R -- accept --> D["Done"]
-    R -- "return, with a reason" --> S
 ```
 
 A **pilot mode** switch turns the block into a warning and logs every time someone moves on with gaps.
