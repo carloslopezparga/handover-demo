@@ -45,7 +45,7 @@ El interruptor **Modo piloto** cambia el bloqueo por un aviso y apunta cada vez 
 
 ## Ponerla en marcha
 
-[Node.js](https://nodejs.org) 20 o posterior.
+[Node.js](https://nodejs.org) 20.9 o posterior.
 
 ```bash
 npm install
