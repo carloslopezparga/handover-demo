@@ -45,7 +45,7 @@ A **pilot mode** switch turns the block into a warning and logs every time someo
 
 ## Run it
 
-[Node.js](https://nodejs.org) 20 or later.
+[Node.js](https://nodejs.org) 20.9 or later.
 
 ```bash
 npm install
