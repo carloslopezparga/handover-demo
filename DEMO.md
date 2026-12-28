@@ -1,3 +1,5 @@
+[← README](README.es.md)
+
 # Guion de la demo (2 minutos)
 
 **Mensaje central:** «Una ficha única que no deja avanzar si falta un dato crítico y que, al firmar, envía el traspaso a reformas sola. Así eliminamos el 1 de cada 4 traspasos incompletos.»
