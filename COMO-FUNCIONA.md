@@ -47,15 +47,10 @@ Cada vivienda tiene **una sola ficha** que se va rellenando etapa a etapa. Para 
 
 ## Cómo viajan los datos
 
-```mermaid
-flowchart TD
-  S["seed.ts<br/>datos de ejemplo"] -->|la primera vez| M["store.tsx<br/>memoria y acciones"]
-  M <-->|guarda y lee| L["localStorage<br/>sobrevive a recargar"]
-  M -->|las pantallas leen de aquí| P["Embudo, Ficha,<br/>Reformas, Métricas"]
-  P -->|la persona pulsa algo| V{"validation.ts<br/>¿se puede?"}
-  V -->|sí: se guarda y todo se actualiza| M
-  V -->|no: dice qué falta| P
-```
+1. La primera vez, `store.tsx` carga los datos de ejemplo de `seed.ts`.
+2. Las pantallas (Embudo, Ficha, Reformas y Métricas) leen de `store.tsx`, que lo guarda todo en el `localStorage` del navegador. Por eso los cambios sobreviven a recargar.
+3. Cuando una persona hace algo (escribe un campo, pulsa «Avanzar», «Firmar» o «Aceptar»), la acción pasa por `validation.ts`, que decide si se puede.
+4. Si se puede, se guarda y todas las pantallas se actualizan.
 
 Ejemplo, al pulsar **Firmar y enviar a reformas**:
 
@@ -74,7 +69,7 @@ Todo está en **`lib/stages.ts`**. Cada campo se describe así:
 {
   clave: "costeReforma",
   etiqueta:
-    "Coste estimado de la reforma",
+  "Coste estimado de la reforma",
   tipo: "moneda",
   obligatorio: true,
   unidad: "€",
