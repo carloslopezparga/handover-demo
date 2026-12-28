@@ -67,14 +67,13 @@ Todo está en **`lib/stages.ts`**. Cada campo se describe así:
 
 ```ts
 {
-  clave: "costeReforma",
-  etiqueta:
-  "Coste estimado de la reforma",
-  tipo: "moneda",
+  clave: "m2Construidos",
+  etiqueta: "m² construidos",
+  tipo: "numero",
   obligatorio: true,
-  unidad: "€",
-  min: 500,
-  max: 500000,
+  unidad: "m²",
+  min: 15,
+  max: 800,
 }
 ```
 
