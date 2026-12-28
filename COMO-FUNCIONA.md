@@ -8,25 +8,21 @@ Cada vivienda tiene **una sola ficha** que se va rellenando etapa a etapa. Para 
 
 ## Qué hay en cada carpeta
 
-```
-app/          Las pantallas (cada carpeta es una dirección web)
-components/   Las piezas visuales que se reutilizan en las pantallas
-lib/          El "cerebro": reglas, datos y memoria de la app
-public/fotos  Imágenes de ejemplo neutras para las fichas
-```
+- `app/`: las pantallas. Cada carpeta es una dirección web.
+- `components/`: las piezas visuales que se reutilizan en las pantallas.
+- `lib/`: el «cerebro», con las reglas, los datos y la memoria de la app.
+- `public/fotos/`: imágenes de ejemplo neutras para las fichas.
 
 ### `app/` · las pantallas
 
-| Archivo | Pantalla |
-| --- | --- |
-| `app/page.tsx` | **Embudo de Supply** (la portada): columnas por etapa con las tarjetas de cada vivienda. |
-| `app/vivienda/[id]/page.tsx` | **Ficha de vivienda**: etapas, campos y botón de avanzar o firmar. |
-| `app/reformas/page.tsx` | **Bandeja de Reformas**: lista de traspasos. |
-| `app/reformas/[id]/page.tsx` | **Detalle de un traspaso**: ficha en solo lectura y botones Aceptar / Devolver. |
-| `app/metricas/page.tsx` | **Panel de métricas**. |
-| `app/layout.tsx` | El "marco" común de todas las pantallas (barra lateral o cabecera en móvil, notificaciones) y las fuentes. |
-| `app/globals.css` | La paleta del sistema común (fondo negro, tinta crema y acento ámbar; ver `.design/DESIGN.md`) como tokens con nombre por significado, y las animaciones. |
-| `app/not-found.tsx`, `app/error.tsx` | Mensajes amables si una página no existe o algo falla. |
+- `app/page.tsx`: **Embudo de Supply** (la portada): columnas por etapa con las tarjetas de cada vivienda.
+- `app/vivienda/[id]/page.tsx`: **Ficha de vivienda**: etapas, campos y botón de avanzar o firmar.
+- `app/reformas/page.tsx`: **Bandeja de Reformas**: lista de traspasos.
+- `app/reformas/[id]/page.tsx`: **Detalle de un traspaso**: ficha en solo lectura y botones Aceptar / Devolver.
+- `app/metricas/page.tsx`: **Panel de métricas**.
+- `app/layout.tsx`: el "marco" común de todas las pantallas (barra lateral o cabecera en móvil, notificaciones) y las fuentes.
+- `app/globals.css`: la paleta del sistema común (fondo negro, tinta crema y acento ámbar; ver `.design/DESIGN.md`) como tokens con nombre por significado, y las animaciones.
+- `app/not-found.tsx`, `app/error.tsx`: mensajes amables si una página no existe o algo falla.
 
 ### `components/` · las piezas
 
@@ -41,30 +37,24 @@ public/fotos  Imágenes de ejemplo neutras para las fichas
 
 ### `lib/` · el cerebro
 
-| Archivo | Qué hace |
-| --- | --- |
-| `types.ts` | Define qué es una **Vivienda**, una **Ficha** y un **Traspaso** (qué datos tiene cada uno). |
-| `stages.ts` | **La configuración**: las 5 etapas y los campos de cada una, y cuáles son obligatorios. |
-| `validation.ts` | Las reglas: si un campo está completo, si un número es válido, qué falta para avanzar. |
-| `seed.ts` | Los **datos de ejemplo**: 8 viviendas ficticias en Madrid y 2 traspasos. |
-| `store.tsx` | La **memoria** de la app y las acciones (crear vivienda, avanzar, firmar, aceptar, devolver...). Lo guarda todo en el navegador. |
-| `metrics.ts` | Calcula los números del panel de métricas. |
-| `format.ts` | Muestra importes, números y fechas al estilo español (185.000 €, 6,4 %, 19 oct 2026). |
+- `types.ts`: define qué es una **Vivienda**, una **Ficha** y un **Traspaso** (qué datos tiene cada uno).
+- `stages.ts`: **la configuración**: las 5 etapas y los campos de cada una, y cuáles son obligatorios.
+- `validation.ts`: las reglas: si un campo está completo, si un número es válido, qué falta para avanzar.
+- `seed.ts`: los **datos de ejemplo**: 8 viviendas ficticias en Madrid y 2 traspasos.
+- `store.tsx`: la **memoria** de la app y las acciones (crear vivienda, avanzar, firmar, aceptar, devolver...). Lo guarda todo en el navegador.
+- `metrics.ts`: calcula los números del panel de métricas.
+- `format.ts`: muestra importes, números y fechas al estilo español (185.000 €, 6,4 %, 19 oct 2026).
 
 ## Cómo viajan los datos
 
-```
- seed.ts (datos de ejemplo)
-        │  la primera vez
-        ▼
- store.tsx  ◄──────────── guarda/lee ────────────►  localStorage del navegador
-   (memoria + acciones)                               (sobrevive a recargar)
-        │  las pantallas leen de aquí
-        ▼
- Embudo · Ficha · Reformas · Métricas
-        │  la persona pulsa algo (escribe un campo, «Avanzar», «Firmar», «Aceptar»...)
-        ▼
- acción del store  ──►  validation.ts decide si se puede  ──►  se guarda  ──►  todas las pantallas se actualizan
+```mermaid
+flowchart TD
+  S["seed.ts<br/>datos de ejemplo"] -->|la primera vez| M["store.tsx<br/>memoria y acciones"]
+  M <-->|guarda y lee| L["localStorage<br/>sobrevive a recargar"]
+  M -->|las pantallas leen de aquí| P["Embudo, Ficha,<br/>Reformas, Métricas"]
+  P -->|la persona pulsa algo| V{"validation.ts<br/>¿se puede?"}
+  V -->|sí: se guarda y todo se actualiza| M
+  V -->|no: dice qué falta| P
 ```
 
 Ejemplo, al pulsar **Firmar y enviar a reformas**:
@@ -81,11 +71,20 @@ Si Reformas pulsa **Devolver a Supply**, el traspaso queda como «Devuelto a Sup
 Todo está en **`lib/stages.ts`**. Cada campo se describe así:
 
 ```ts
-{ clave: "costeReforma", etiqueta: "Coste estimado de la reforma", tipo: "moneda", obligatorio: true, unidad: "€", min: 500, max: 500000 }
+{
+  clave: "costeReforma",
+  etiqueta:
+    "Coste estimado de la reforma",
+  tipo: "moneda",
+  obligatorio: true,
+  unidad: "€",
+  min: 500,
+  max: 500000,
+}
 ```
 
 - Para que un campo **deje de ser obligatorio**: cambia `obligatorio: true` por `obligatorio: false`.
-- Para **añadir un campo**: añade una línea como esa en la etapa que toque. Aparecerá en la ficha, se validará, contará en el progreso de la etapa y bloqueará el avance si es obligatorio. No hay que tocar nada más.
+- Para **añadir un campo**: añade un bloque como ese en la etapa que toque. Aparecerá en la ficha, se validará, contará en el progreso de la etapa y bloqueará el avance si es obligatorio. No hay que tocar nada más.
 - Para **moverlo de etapa**: cámbialo de lista.
 - Tipos disponibles: texto, texto largo, contacto (exige teléfono o email), número, entero, moneda, porcentaje, selección, sí/no, sí/no con comentario, valoración 1–5, fecha, multiselección, casillas y fotos.
 
@@ -101,12 +100,10 @@ Es un interruptor en la barra lateral (en móvil, en el menú «⋯» de la cabe
 
 Hoy los datos viven en el navegador. En producción se guardarían en [Supabase](https://supabase.com) (una base de datos en la nube con usuarios y permisos):
 
-| Tabla | Contenido |
-| --- | --- |
-| `viviendas` | id, etapa actual, ficha (columna JSON con todos los campos), fechas, captador responsable. |
-| `historial_etapas` | Cada cambio de etapa: vivienda, de qué etapa a cuál, fecha, persona, campos pendientes. |
-| `traspasos` | id, vivienda, copia de la ficha (JSON), estado, fecha, motivo de devolución. |
-| `config_campos` (opcional) | La misma configuración de `stages.ts`, para que Producto pueda cambiar campos obligatorios sin tocar código. |
+- `viviendas`: id, etapa actual, ficha (columna JSON con todos los campos), fechas, captador responsable.
+- `historial_etapas`: cada cambio de etapa: vivienda, de qué etapa a cuál, fecha, persona, campos pendientes.
+- `traspasos`: id, vivienda, copia de la ficha (JSON), estado, fecha, motivo de devolución.
+- `config_campos` (opcional): la misma configuración de `stages.ts`, para que Producto pueda cambiar campos obligatorios sin tocar código.
 
 Cambios necesarios:
 
@@ -120,12 +117,19 @@ Cambios necesarios:
 Al firmar, la base de datos crea una fila en `traspasos`. Un **webhook** (un aviso automático de un sistema a otro) la envía al módulo de Reformas:
 
 ```
-POST https://reformas.interno/api/traspasos
+POST /api/traspasos
 {
   "traspasoId": "TR-0142",
   "viviendaId": "VIV-1017",
-  "firmadoEn": "2026-10-19T17:53:00Z",
-  "ficha": { "direccion": "Calle de Bravo Murillo 241, 5º D", "m2Utiles": "68", "alcanceReforma": ["cocina", "banos"], ... }
+  "firmadoEn":
+    "2026-10-19T17:53:00Z",
+  "ficha": {
+    "direccion": "Calle de…",
+    "m2Utiles": "68",
+    "alcanceReforma":
+      ["cocina", "banos"],
+    …
+  }
 }
 ```
 
