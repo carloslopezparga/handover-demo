@@ -49,10 +49,10 @@ A **pilot mode** switch turns the block into a warning and logs every time someo
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev
 ```
 
-`npm run build` compiles it and checks the types; `npm run lint` runs ESLint. The sample data lives in your browser's `localStorage`, so each browser has its own copy; *Reiniciar demo* puts it back.
+It opens at `http://localhost:3000`. `npm run build` compiles it and checks the types; `npm run lint` runs ESLint. The sample data lives in your browser's `localStorage`, so each browser has its own copy; *Reiniciar demo* puts it back.
 
 ## More
 
