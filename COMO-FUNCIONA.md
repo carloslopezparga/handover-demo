@@ -1,3 +1,5 @@
+[← README](README.es.md)
+
 # Cómo funciona (explicado sin tecnicismos)
 
 Este documento es para quien no programa. Explica qué hay en cada carpeta, cómo viajan los datos, dónde se decide qué campos son obligatorios y qué haría falta para usarlo de verdad con una base de datos (Supabase) y con el módulo de Reformas.
