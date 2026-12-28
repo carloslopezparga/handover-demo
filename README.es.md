@@ -9,75 +9,57 @@
 
 # Handover demo
 
-**Una ficha de vivienda que no deja firmar hasta que están todos los datos, y que luego genera sola el traspaso.**
+**Una ficha de vivienda que no deja firmar hasta que están todos los datos, y que luego escribe el traspaso ella sola.**
 
-[Demo](https://handover-demo.vercel.app) &nbsp;·&nbsp; [English version](README.md)
+[Probar la demo](https://handover-demo.vercel.app) &nbsp;·&nbsp; [In English](README.md)
 
-> **Prototipo / demo.** No es un producto en producción: no tiene backend ni usuarios, y todos los datos (personas, direcciones, contactos) son ficticios.
+> [!NOTE]
+> **Prototipo.** No tiene servidor ni usuarios, y todas las personas, direcciones y contactos que salen son inventados.
 
-## Qué es
+## El problema que resuelve
 
-Una ficha única de vivienda para el equipo de Supply con campos obligatorios en cada etapa (Lead → Cualificación → Visita → Oferta → Firma).
-Mientras falte un dato obligatorio, la ficha no deja avanzar de etapa ni firmar, y enseña la lista exacta de lo que falta.
-Al firmar, genera sola el traspaso (handover) a Reformas con una copia completa de la ficha, que Reformas acepta o devuelve con un motivo.
+En un equipo de vivienda, quien compra una casa y quien la reforma no son las mismas personas. Cuando la ficha que pasa de unas a otras tiene huecos, la reforma se para a preguntar. Esta demo adelanta esa comprobación al momento de antes de firmar:
 
-## Cómo se ejecuta
+- **Datos obligatorios en cada etapa.** Lead, cualificación, visita, oferta y firma. Mientras falte uno, la ficha no avanza, y dice exactamente cuál.
+- **Firmar crea el traspaso.** Reformas recibe una copia completa de la ficha, en solo lectura.
+- **Reformas puede devolverla,** diciendo qué campo y por qué. La ficha vuelve a la firma con el aviso puesto.
 
-Requisitos: [Node.js](https://nodejs.org) 20 o superior.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/readme/flow-tall-es-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/readme/flow-tall-es-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-wide-es-dark.svg">
+  <img src="docs/readme/flow-wide-es-light.svg" width="100%" alt="Flujo: cuatro etapas, de lead a oferta, llevan a la firma. Si falta algo, la ficha enseña qué, campo a campo, y vuelve a la firma. Si está todo, Reformas la revisa: la acepta y queda hecho, o la devuelve a la firma con el motivo.">
+</picture>
 
-```bash
-npm install
-```
-
-```bash
-npm run dev
-```
-
-Abre <http://localhost:3000>. Otros scripts de `package.json`:
-
-| Comando | Qué hace |
-| --- | --- |
-| `npm run build` | Compila la versión de producción (comprueba tipos). |
-| `npm run start` | Sirve la versión compilada. |
-| `npm run lint` | Revisa el código con ESLint. |
-
-## Flujo
-
-1. **Lead → Oferta** (Supply). Cada etapa pide sus campos obligatorios; «Avanzar» se bloquea mientras falte alguno.
-2. **Firma** (Supply). Con la ficha completa, «Firmar y enviar a reformas» crea el traspaso automáticamente.
-3. **Revisión** (Reformas). Acepta el traspaso o lo devuelve a Supply indicando el campo y el motivo.
-4. **Devolución** (Supply). La vivienda vuelve a Firma con el aviso; se corrige y se vuelve a firmar (nuevo traspaso).
-
-**Modo piloto** (interruptor de la demo): en lugar de bloquear, avisa y registra en el historial cada avance con campos pendientes. **Reiniciar demo** restaura los datos de ejemplo.
+El interruptor **Modo piloto** cambia el bloqueo por un aviso y apunta cada vez que alguien avanza con huecos.
 
 ## Pantallas
 
 <img src="docs/readme/funnel.webp" alt="Embudo de la demo con viviendas inventadas: una columna por etapa y, en cada tarjeta, cuántos campos obligatorios hay y cuáles faltan" width="100%">
 
-- **Embudo de Supply**, `/`. Kanban con una columna por etapa (más «Traspasadas»), progreso de cada ficha y aviso si faltan campos.
-- **Ficha de vivienda**, `/vivienda/[id]`. Etapas con sus campos validados en tiempo real y el panel «Siguiente paso» con lo que falta.
-- **Bandeja de Reformas**, `/reformas`. Traspasos con su estado: pendiente de revisión, aceptado o devuelto a Supply.
-- **Detalle del traspaso**, `/reformas/[id]`. Ficha completa en solo lectura y acciones «Aceptar» y «Devolver a Supply».
-- **Panel de métricas**, `/metricas`. Traspasos completos a la primera, devoluciones, viviendas por etapa y tiempo firma → traspaso.
+- **Embudo de Supply**, `/`. Una columna por etapa, el avance de cada ficha y un aviso si faltan campos.
+- **Ficha de vivienda**, `/vivienda/[id]`. Las etapas, validadas mientras se escribe, y un panel con el siguiente paso.
+- **Bandeja de Reformas**, `/reformas`. Los traspasos: por revisar, aceptados o devueltos.
+- **Detalle del traspaso**, `/reformas/[id]`. La ficha completa, en solo lectura, con *Aceptar* y *Devolver a Supply*.
+- **Métricas**, `/metricas`. Traspasos completos a la primera, devoluciones, viviendas por etapa y tiempo de la firma al traspaso.
 
-## Cómo guarda los datos
+## Ponerla en marcha
 
-No hay backend ni base de datos: los datos de ejemplo viven en memoria y se guardan en el `localStorage` del navegador, así que la demo sobrevive a una recarga. Cada navegador tiene su propia copia.
-
-## Desplegarlo en Vercel
-
-No necesita configuración ni variables de entorno: importa el repositorio en [vercel.com/new](https://vercel.com/new) y deja los valores por defecto, o desde la terminal:
+[Node.js](https://nodejs.org) 20 o posterior.
 
 ```bash
-npx vercel
+npm install
+npm run dev
 ```
 
-## Más documentación
+Se abre en `http://localhost:3000`. `npm run build` la compila y comprueba los tipos; `npm run lint` pasa ESLint. Los datos de ejemplo viven en el `localStorage` del navegador, así que cada navegador tiene su copia; *Reiniciar demo* los deja como al principio.
 
-- [`COMO-FUNCIONA.md`](./COMO-FUNCIONA.md): cada carpeta, cómo fluyen los datos, dónde se configuran los campos obligatorios y cómo se conectaría con Supabase y con Reformas.
-- [`DEMO.md`](./DEMO.md): guion de la demo en 6 pasos.
-- [`.design/DESIGN.md`](./.design/DESIGN.md): sistema visual (colores, tipografía, radios, trazos) y cómo se aplica.
+## Más
 
-## Tecnología
+[Cómo funciona por dentro](COMO-FUNCIONA.md) y [un guion de la demo en seis pasos](DEMO.md).
 
-Next.js (App Router) · TypeScript · Tailwind CSS · iconos de Lucide · Syne e Instrument Sans. La paleta y las animaciones son tokens en `app/globals.css` (las animaciones respetan «reducir movimiento» del sistema).
+Hecha con Next.js (App Router), TypeScript y Tailwind CSS.
+
+---
+
+<sub>Por <a href="https://github.com/carloslopezparga">Carlos López Parga</a> · <a href="https://www.linkedin.com/in/carloslopezparga">LinkedIn</a> · la imagen es una <a href="https://github.com/carloslopezparga/carloslopezparga/tree/main/scripts/blender">escena de Blender escrita en Python</a></sub>

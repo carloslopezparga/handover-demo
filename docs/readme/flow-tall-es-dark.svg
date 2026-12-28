@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 418" width="324" height="418" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" text-anchor="middle">
+<path d="M125 64L125 112" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M125 112L120.5 104L129.5 104Z" fill="#9198a1"/>
+<path d="M210 128L244 128" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M244 128L236 123.5L236 132.5Z" fill="#9198a1"/>
+<path d="M244 156L210 156" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M210 156L218 160.5L218 151.5Z" fill="#9198a1"/>
+<path d="M125 172L125 236" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M125 236L120.5 228L129.5 228Z" fill="#9198a1"/>
+<path d="M125 296L125 360" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M125 360L120.5 352L129.5 352Z" fill="#9198a1"/>
+<path d="M40 266L23 266Q14 266 14 257L14 151Q14 142 23 142L40 142" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M40 142L32 137.5L32 146.5Z" fill="#9198a1"/>
+<rect x="215.11" y="104" width="23.78" height="20" fill="#0d1117"/><text x="227" y="118.5" font-size="13" fill="#9198a1">no</text>
+<rect x="113.11" y="192" width="23.78" height="20" fill="#0d1117"/><text x="125" y="206.5" font-size="13" fill="#9198a1">sí</text>
+<rect x="99.33" y="316" width="51.34" height="20" fill="#0d1117"/><text x="125" y="330.5" font-size="13" fill="#9198a1">acepta</text>
+<rect x="-6.56" y="194" width="65.12" height="20" fill="#0d1117"/><text x="26" y="208.5" font-size="13" fill="#9198a1">devuelve</text>
+<rect x="40.75" y="4.75" width="168.5" height="58.5" rx="7" fill="#151b23" stroke="#ff6a2b" stroke-width="1.5"/>
+<text x="125" y="30.5" font-size="15" font-weight="600" fill="#f0f6fc">Cuatro etapas</text>
+<text x="125" y="48.5" font-size="13" fill="#9198a1">de lead a oferta</text>
+<rect x="40.75" y="112.75" width="168.5" height="58.5" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="125" y="138.5" font-size="15" font-weight="600" fill="#f0f6fc">Firma</text>
+<text x="125" y="156.5" font-size="13" fill="#9198a1">¿está todo?</text>
+<rect x="244.75" y="96.75" width="76.5" height="90.5" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="283" y="130" font-size="15" font-weight="600" fill="#f0f6fc">Falta</text>
+<text x="283" y="148" font-size="13" fill="#9198a1">campo</text>
+<text x="283" y="164" font-size="13" fill="#9198a1">a campo</text>
+<rect x="40.75" y="236.75" width="168.5" height="58.5" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="125" y="262.5" font-size="15" font-weight="600" fill="#f0f6fc">Reformas</text>
+<text x="125" y="280.5" font-size="13" fill="#9198a1">revisa la ficha</text>
+<rect x="40.75" y="360.75" width="168.5" height="48.5" rx="7" fill="#151b23" stroke="#3fd0e0" stroke-width="1.5"/>
+<text x="125" y="390" font-size="15" font-weight="600" fill="#f0f6fc">Hecho</text>
+</svg>
