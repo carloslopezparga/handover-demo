@@ -50,7 +50,7 @@ export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = fals
                 <button
                   type="button"
                   onClick={() => onCambio(valor.filter((f) => f !== foto))}
-                  className="absolute top-2 right-2 rounded-lg bg-tinta/75 p-1 text-white opacity-90 backdrop-blur-sm transition hover:bg-tinta sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
+                  className="absolute top-2 right-2 rounded-lg bg-tinta/75 p-1 text-white opacity-90 backdrop-blur-sm transition hover:bg-tinta pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus:opacity-100"
                   aria-label={`Quitar foto ${i + 1}`}
                 >
                   <X className="size-4" aria-hidden />
