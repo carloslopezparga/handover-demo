@@ -4,7 +4,7 @@
 // Sigue el guion de DEMO.md paso a paso, para que lo que promete sea lo que sale, y después repite
 // lo que alguna vez falló: escribir en la ventana de alta, un decimal en el campo devuelto, el modo
 // piloto con un solo hueco, una devolución sin campo, una dirección que no existe, los grupos de
-// opciones con el teclado y lo elegido con el contraste alto de Windows.
+// opciones con el teclado, lo elegido con el contraste alto de Windows y la página impresa.
 // Y todo otra vez con la página traducida por el navegador, que es como la abre quien no lee español:
 // el traductor cambia cada texto por otro elemento, y a React se le escapaban (tests/traductor.js).
 // Usa el Chrome instalado (o el de CHROME_PATH). Con NAVEGADOR=firefox, el Firefox de Playwright:
@@ -206,6 +206,21 @@ const pruebas = {
     assert.notEqual(await fondo(partida("Cocina")), await fondo(partida("Baños")), "la partida elegida");
     const menu = p.getByRole("navigation").getByRole("link");
     assert.notEqual(await fondo(menu.filter({ hasText: "Embudo" }).first()), await fondo(menu.filter({ hasText: "Métricas" }).first()), "el apartado abierto");
+  },
+
+  async "en papel, tinta oscura, el embudo entero y nada fijo encima"(p) {
+    await p.setViewportSize({ width: 704, height: 1000 });
+    await p.goto(SITIO);
+    await p.locator("[data-vivienda]").first().waitFor();
+    await p.emulateMedia({ media: "print", reducedMotion: "reduce" });
+    const visto = await p.evaluate(() => ({
+      titulo: getComputedStyle(document.querySelector("h1")).color.match(/\d+/g).slice(0, 3).map(Number),
+      ancho: Math.max(...[...document.querySelectorAll("[data-columna]")].map((c) => c.getBoundingClientRect().right)) <= innerWidth,
+      cabecera: document.querySelector("header.sobre-oscuro").getClientRects().length,
+    }));
+    assert.ok(visto.titulo.every((v) => v < 60), "el título, oscuro");
+    assert.ok(visto.ancho, "las seis columnas dentro de la hoja");
+    assert.equal(visto.cabecera, 0, "la cabecera fija no se imprime");
   },
 };
 

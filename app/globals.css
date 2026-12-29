@@ -442,3 +442,66 @@ body {
     forced-color-adjust: none;
   }
 }
+
+/* En papel o en PDF: tinta oscura sobre blanco, los avances con su color y nada fijo encima del texto */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  :root,
+  .sobre-oscuro {
+    color-scheme: light;
+    --color-tinta: #161615;
+    --color-tinta-2: #d9d5cd;
+    --color-pizarra: #3a3835;
+    --color-fondo: #ffffff;
+    --color-fondo-2: #e4e0d8;
+    --color-superficie: #ffffff;
+    --color-borde: #d9d5cd;
+    --color-borde-fuerte: #b9b3a8;
+    --color-secundario: #57534c;
+    --color-secundario-fondo: #57534c;
+    --color-acento: #8a5f10;
+    --color-acento-hover: #6d4a08;
+    --color-acento-claro: #f7ecd5;
+    --color-completo: #4c6b4f;
+    --color-piloto: #a34c14;
+    --shadow-suave: none;
+    --shadow-elevacion: none;
+  }
+
+  aside.sobre-oscuro,
+  header.sobre-oscuro,
+  .fixed {
+    display: none !important;
+  }
+
+  [role="progressbar"],
+  [aria-pressed="true"],
+  [aria-checked="true"],
+  .rounded-full {
+    print-color-adjust: exact;
+  }
+
+  li,
+  section {
+    break-inside: avoid;
+  }
+
+  /* El hueco de la barra fija del móvil ya no hace falta, y el embudo cabe en dos filas */
+  main,
+  main > div {
+    padding-bottom: 0;
+  }
+
+  .desplazable {
+    overflow: visible;
+  }
+
+  .desplazable > :has(> [data-columna]) {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
