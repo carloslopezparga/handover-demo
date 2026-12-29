@@ -31,6 +31,7 @@ export default function DetalleTraspasoPage() {
   if (!traspaso) {
     return (
       <EstadoVacio
+        nivel="h1"
         ilustracion="busqueda"
         titulo="No encontramos este traspaso"
         descripcion="Puede que se haya reiniciado la demo o que el enlace no sea correcto."
