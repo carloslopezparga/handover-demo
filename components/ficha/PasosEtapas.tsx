@@ -15,7 +15,7 @@ export function estadoPaso(v: Vivienda, etapaId: EtapaId): EstadoPaso {
 
 const BASE = "relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full ring-4 ring-fondo";
 
-/** Nodo de 20 px sobre la línea: marino con check si está completa, azul si es la actual. */
+/** Nodo de 20 px sobre la línea: salvia con check si está completa, ámbar si es la actual. */
 export function NodoEtapa({ estado, numero, conPendientes }: { estado: EstadoPaso; numero: number; conPendientes: boolean }) {
   if (estado === "completada" && !conPendientes)
     return (
@@ -25,14 +25,14 @@ export function NodoEtapa({ estado, numero, conPendientes }: { estado: EstadoPas
     );
   if (estado === "en-curso")
     return (
-      <span className={`${BASE} bg-azul shadow-[0_0_0_4px_var(--color-fondo),0_0_0_7px_color-mix(in_oklab,var(--color-azul)_18%,transparent)]`} aria-hidden>
+      <span className={`${BASE} bg-acento shadow-[0_0_0_4px_var(--color-fondo),0_0_0_7px_color-mix(in_oklab,var(--color-acento)_18%,transparent)]`} aria-hidden>
         <span className="size-2 rounded-full bg-white" />
       </span>
     );
   if (estado === "completada")
     return (
-      <span className={`${BASE} border-[1.5px] border-azul bg-superficie`} aria-hidden>
-        <span className="size-2 rounded-full bg-azul" />
+      <span className={`${BASE} border-[1.5px] border-acento bg-superficie`} aria-hidden>
+        <span className="size-2 rounded-full bg-acento" />
       </span>
     );
   return (

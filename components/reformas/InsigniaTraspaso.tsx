@@ -2,7 +2,7 @@ import { CornerUpLeft } from "lucide-react";
 import type { EstadoTraspaso } from "@/lib/types";
 import { Estado } from "../ui";
 
-/** Estado del traspaso: azul si espera revisión, marino con check si se aceptó, gris si se devolvió. */
+/** Estado del traspaso: ámbar si espera revisión, salvia con check si se aceptó, gris si se devolvió. */
 export function InsigniaTraspaso({ estado, className = "" }: { estado: EstadoTraspaso; className?: string }) {
   if (estado === "Aceptado")
     return (

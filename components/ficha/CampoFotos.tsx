@@ -60,8 +60,8 @@ export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = fals
           ))}
           {!soloLectura &&
             Array.from({ length: Math.max(0, minimo - valor.length) }, (_, i) => (
-              <li key={`hueco-${i}`} className="flex aspect-[4/3] items-center justify-center gap-2 rounded-lg border border-dashed border-azul/40 bg-fondo text-[13px] font-medium text-azul">
-                <span className="size-1.5 rounded-full bg-azul" aria-hidden />
+              <li key={`hueco-${i}`} className="flex aspect-[4/3] items-center justify-center gap-2 rounded-lg border border-dashed border-acento/40 bg-fondo text-[13px] font-medium text-acento">
+                <span className="size-1.5 rounded-full bg-acento" aria-hidden />
                 Falta foto
               </li>
             ))}

@@ -58,13 +58,13 @@ export default function BandejaReformasPage() {
               tabIndex={activo ? 0 : -1}
               onClick={() => setFiltro(f.id)}
               className={`relative inline-flex h-11 shrink-0 items-center gap-2 text-[15px] font-medium transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full after:transition-colors ${
-                activo ? "text-tinta after:bg-azul" : "text-secundario-fondo after:bg-transparent hover:text-tinta"
+                activo ? "text-tinta after:bg-acento" : "text-secundario-fondo after:bg-transparent hover:text-tinta"
               }`}
             >
               {f.etiqueta}
               <span
                 className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] font-semibold tabular-nums transition-colors ${
-                  activo ? "bg-azul-claro text-azul-hover" : "bg-fondo-2 text-secundario-fondo"
+                  activo ? "bg-acento-claro text-acento-hover" : "bg-fondo-2 text-secundario-fondo"
                 }`}
               >
                 {contar(f.id)}
@@ -107,7 +107,7 @@ export default function BandejaReformasPage() {
                         {partidas.length > 0 ? (
                           partidas.map((p) => PARTIDAS_REFORMA.find((x) => x.valor === p)?.etiqueta ?? p).join(" · ")
                         ) : (
-                          <span className="inline-flex items-center gap-2 font-medium text-azul">
+                          <span className="inline-flex items-center gap-2 font-medium text-acento">
                             <Punto tono="accion" />
                             Sin alcance definido
                           </span>

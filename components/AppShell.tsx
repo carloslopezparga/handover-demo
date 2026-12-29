@@ -119,7 +119,7 @@ function Marca({ compacta = false }: { compacta?: boolean }) {
   return (
     <Link href="/" className="inline-flex items-center gap-2 rounded-lg whitespace-nowrap" aria-label="Traspaso · Supply, ir al embudo">
       <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
-        <rect width="32" height="32" rx="8" className="fill-azul" />
+        <rect width="32" height="32" rx="8" className="fill-acento" />
         <path d="M8.5 14.5 16 8.5l7.5 6V23.5h-15z" fill="none" stroke="var(--color-negro)" strokeWidth="2" strokeLinejoin="round" />
         <path d="M12.5 18.5h7m-2.5-2.5 2.5 2.5-2.5 2.5" fill="none" stroke="var(--color-negro)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -250,7 +250,7 @@ function Contador({ n }: { n: number }) {
   return (
     <span
       key={n}
-      className="animar-pop inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-azul px-1.5 text-[12px] leading-none font-semibold text-white tabular-nums"
+      className="animar-pop inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-acento px-1.5 text-[12px] leading-none font-semibold text-white tabular-nums"
       aria-label={`${n} pendientes de revisión`}
     >
       {n}
@@ -265,14 +265,14 @@ function EnlaceLateral({ item, activo, contador }: { item: ItemNav; activo: bool
       href={item.href}
       aria-current={activo ? "page" : undefined}
       className={`relative flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] font-medium transition-colors duration-150 ${
-        activo ? "bg-azul/20 text-white" : "text-white/75 hover:bg-white/[0.06] hover:text-white"
+        activo ? "bg-acento/20 text-white" : "text-white/75 hover:bg-white/[0.06] hover:text-white"
       }`}
     >
       <span
-        className={`absolute top-2.5 bottom-2.5 left-0 w-[3px] rounded-r-full bg-azul transition-[opacity,transform] duration-200 ${activo ? "opacity-100" : "scale-y-0 opacity-0"}`}
+        className={`absolute top-2.5 bottom-2.5 left-0 w-[3px] rounded-r-full bg-acento transition-[opacity,transform] duration-200 ${activo ? "opacity-100" : "scale-y-0 opacity-0"}`}
         aria-hidden
       />
-      <Icono className={`size-4 shrink-0 transition-colors ${activo ? "text-azul-claro" : "text-white/60"}`} aria-hidden />
+      <Icono className={`size-4 shrink-0 transition-colors ${activo ? "text-acento-claro" : "text-white/60"}`} aria-hidden />
       <span className="flex-1 truncate">{item.etiqueta}</span>
       {contador > 0 && <Contador n={contador} />}
     </Link>
@@ -285,7 +285,7 @@ function EnlaceSuperior({ item, activo, contador }: { item: ItemNav; activo: boo
       href={item.href}
       aria-current={activo ? "page" : undefined}
       className={`relative flex h-14 shrink-0 items-center gap-1.5 text-[14px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors sm:text-[15px] ${
-        activo ? "text-white after:bg-azul" : "text-white/70 after:bg-transparent hover:text-white"
+        activo ? "text-white after:bg-acento" : "text-white/70 after:bg-transparent hover:text-white"
       }`}
     >
       {item.etiqueta}

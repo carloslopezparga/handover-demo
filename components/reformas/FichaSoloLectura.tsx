@@ -11,7 +11,7 @@ function Valor({ def, ficha }: { def: DefinicionCampo; ficha: Ficha }) {
   const r = validarCampo(def, valor, ficha);
   if (def.obligatorio && !r.completo) {
     return (
-      <span className="inline-flex items-center gap-2 font-medium text-azul">
+      <span className="inline-flex items-center gap-2 font-medium text-acento">
         <Punto tono="accion" />
         {r.vacio ? "Sin dato" : `${textoValor(def, valor)} · ${r.error}`}
       </span>
@@ -50,7 +50,7 @@ export function FichaSoloLectura({ ficha, resaltar, fotosEnResumen = false }: Pr
               ) : (
                 <div
                   key={c.clave}
-                  className={`grid gap-1 rounded-lg py-2 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4 ${resaltar === c.clave ? "-mx-2 px-2 ring-2 ring-azul/35" : ""}`}
+                  className={`grid gap-1 rounded-lg py-2 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4 ${resaltar === c.clave ? "-mx-2 px-2 ring-2 ring-acento/35" : ""}`}
                 >
                   <dt className="text-[13px] font-medium text-secundario sm:text-sm sm:font-normal">{c.etiqueta}</dt>
                   <dd className="text-[15px]">

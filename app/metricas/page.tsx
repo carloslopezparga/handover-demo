@@ -15,9 +15,9 @@ const TRES_DIAS_MS = 3 * 24 * 3_600_000;
 /** Colores de las marcas (el texto siempre va en tinta o gris). */
 const MARCA = {
   neutra: "var(--color-secundario)",
-  completo: "var(--color-marino)",
+  completo: "var(--color-completo)",
   piloto: "var(--color-piloto)",
-  clave: "var(--color-azul)",
+  clave: "var(--color-acento)",
   pista: "var(--color-fondo-2)",
 };
 
@@ -105,7 +105,7 @@ export default function MetricasPage() {
 
         <Tarjeta className="animar-entrada flex flex-col p-6 shadow-suave sm:p-8" style={retraso(120)}>
           <Etiqueta>Tiempo medio firma → traspaso</Etiqueta>
-          <p className="mt-3 font-display text-[56px] leading-none font-semibold tracking-[-0.02em] text-azul tabular-nums sm:text-[64px]">
+          <p className="mt-3 font-display text-[56px] leading-none font-semibold tracking-[-0.02em] text-acento tabular-nums sm:text-[64px]">
             {m.tiempoMedioFirmaTraspasoMs == null ? "—" : formatDuracion(m.tiempoMedioFirmaTraspasoMs)}
           </p>
           <p className="mt-3 text-[15px] text-pizarra">El traspaso se genera automáticamente al firmar.</p>
@@ -175,7 +175,7 @@ function Etiqueta({ children }: { children: ReactNode }) {
 function Cifra({ valor, unidad, grande = false, clave = false }: { valor: number | null; unidad?: string; grande?: boolean; clave?: boolean }) {
   const mostrado = useCuenta(valor);
   return (
-    <p className={`font-display leading-none font-semibold tracking-[-0.02em] tabular-nums ${clave ? "text-azul" : "text-tinta"} ${grande ? "text-[72px] sm:text-[88px]" : "text-5xl"}`}>
+    <p className={`font-display leading-none font-semibold tracking-[-0.02em] tabular-nums ${clave ? "text-acento" : "text-tinta"} ${grande ? "text-[72px] sm:text-[88px]" : "text-5xl"}`}>
       <span aria-hidden>{mostrado == null ? "—" : mostrado}</span>
       <span className="sr-only">{valor == null ? "Sin datos" : valor}</span>
       {valor != null && unidad && <span className="ml-1.5 font-sans text-[0.38em] font-semibold tracking-normal text-secundario">{unidad}</span>}
@@ -263,7 +263,7 @@ function FilaBarra({ etiqueta, valor, max, sufijo, color, orden, marca }: { etiq
   );
 }
 
-/** Un punto por vivienda del embudo: marino con check si su ficha está completa en su etapa. */
+/** Un punto por vivienda del embudo: salvia con check si su ficha está completa en su etapa. */
 function Unidades({ completas, total }: { completas: number; total: number }) {
   const paso = 18;
   return (
@@ -282,7 +282,7 @@ function Unidades({ completas, total }: { completas: number; total: number }) {
   );
 }
 
-/** Escala de 0 a 3 días: punto azul para el tiempo actual, franja gris para la estimación de antes. */
+/** Escala de 0 a 3 días: punto ámbar para el tiempo actual, franja gris para la estimación de antes. */
 function EscalaTiempo({ ms }: { ms: number | null }) {
   const x = ms == null ? null : Math.min(1, ms / TRES_DIAS_MS);
   return (

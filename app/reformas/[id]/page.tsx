@@ -91,7 +91,7 @@ function DetalleTraspaso({ traspaso: t }: { traspaso: Traspaso }) {
 
       {t.estado === "Aceptado" && (
         <Aviso icono={<CheckExito animar={recienAceptado} className="size-6" />} destacado={recienAceptado}>
-          <strong className="font-semibold text-marino">Aceptado</strong> el {formatFechaHora(t.revisadoEn)}.{!t.camposPendientes?.length && " La ficha llegó completa."}
+          <strong className="font-semibold text-completo">Aceptado</strong> el {formatFechaHora(t.revisadoEn)}.{!t.camposPendientes?.length && " La ficha llegó completa."}
         </Aviso>
       )}
       {t.estado === "Devuelto a Supply" && t.motivoDevolucion && (
@@ -150,7 +150,7 @@ function ValorResumen({ clave, ficha, children }: { clave: string; ficha: Ficha;
   const vacio = texto === "—" || (Array.isArray(valor) && valor.length === 0);
   if (vacio)
     return (
-      <span className="inline-flex items-center gap-2 text-[15px] font-medium tracking-normal text-azul">
+      <span className="inline-flex items-center gap-2 text-[15px] font-medium tracking-normal text-acento">
         <Punto tono="accion" />
         Sin dato
       </span>
@@ -205,7 +205,7 @@ function ResumenObra({ ficha }: { ficha: Ficha }) {
 }
 
 function Aviso({ icono, children, piloto = false, destacado = false }: { icono: ReactNode; children: ReactNode; piloto?: boolean; destacado?: boolean }) {
-  const estilos = piloto ? "border-piloto/30 bg-piloto-claro text-piloto" : `bg-superficie text-pizarra ${destacado ? "border-marino/25 shadow-elevacion" : "border-borde"}`;
+  const estilos = piloto ? "border-piloto/30 bg-piloto-claro text-piloto" : `bg-superficie text-pizarra ${destacado ? "border-completo/25 shadow-elevacion" : "border-borde"}`;
   return (
     <div className={`animar-entrada mb-4 flex items-start gap-3 rounded-xl border px-4 py-3 text-[15px] sm:px-5 ${estilos}`}>
       <span className="flex shrink-0">{icono}</span>
