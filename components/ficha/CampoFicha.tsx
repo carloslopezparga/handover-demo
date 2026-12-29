@@ -212,7 +212,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
     case "fecha":
       return (
         <div className="flex gap-2">
-          <input {...comunes} type="date" value={texto} onChange={(e) => onCambio(e.target.value)} className={`${CLASE_INPUT} tabular-nums`} />
+          <input {...comunes} type="date" value={texto} onChange={(e) => onCambio(e.target.value)} className={`${CLASE_INPUT} min-w-0 tabular-nums`} />
           <button type="button" onClick={() => onCambio(hoyISO())} className={claseBoton("secundario")}>
             Hoy
           </button>

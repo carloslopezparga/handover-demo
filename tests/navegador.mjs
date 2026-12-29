@@ -4,7 +4,7 @@
 // Sigue el guion de DEMO.md paso a paso, para que lo que promete sea lo que sale, y después repite
 // lo que alguna vez falló: escribir en la ventana de alta, un decimal en el campo devuelto, el modo
 // piloto con un solo hueco, una devolución sin campo, una dirección que no existe, los grupos de
-// opciones con el teclado, lo elegido con el contraste alto de Windows y la página impresa.
+// opciones con el teclado, la página ampliada, lo elegido con el contraste alto de Windows y en papel.
 // Y todo otra vez con la página traducida por el navegador, que es como la abre quien no lee español:
 // el traductor cambia cada texto por otro elemento, y a React se le escapaban (tests/traductor.js).
 // Usa el Chrome instalado (o el de CHROME_PATH). Con NAVEGADOR=firefox, el Firefox de Playwright:
@@ -195,6 +195,15 @@ const pruebas = {
     await p.keyboard.press("ArrowLeft");
     assert.equal(await foco(), "Devueltos1 true");
     assert.equal(await p.getByRole("tabpanel", { name: /Devueltos/ }).getByRole("listitem").count(), 1);
+  },
+
+  async "ampliada en el móvil, nada se sale de lado"(p) {
+    await p.setViewportSize({ width: 280, height: 800 });
+    for (const ruta of ["/", "/vivienda/VIV-1017", "/reformas", "/metricas"]) {
+      await p.goto(SITIO + ruta);
+      await p.getByRole("heading", { level: 1 }).waitFor();
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, ruta);
+    }
   },
 
   async "con el contraste alto de Windows se ve lo elegido"(p) {
