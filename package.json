@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:navegador": "node tests/navegador.mjs"
   },
   "dependencies": {
     "lucide-react": "1.50.0",
@@ -21,7 +23,9 @@
     "@types/react-dom": "19.2.7",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
+    "playwright-core": "1.66.1",
     "tailwindcss": "4.3.3",
+    "tsx": "4.23.16",
     "typescript": "5.9.3"
   }
 }

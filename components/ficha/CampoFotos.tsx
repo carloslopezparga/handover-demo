@@ -14,9 +14,11 @@ interface Props {
   onCambio: (v: string[]) => void;
   minimo?: number;
   soloLectura?: boolean;
+  /** Texto de la ficha (ayuda o lo que falta) que describe el campo. */
+  describedBy?: string;
 }
 
-export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = false }: Props) {
+export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = false, describedBy }: Props) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -91,6 +93,7 @@ export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = fals
             placeholder="https://… (URL de la imagen)"
             className={`${CLASE_INPUT} min-w-0 flex-1`}
             aria-invalid={Boolean(error)}
+            aria-describedby={error ? `${id}-error` : describedBy}
             autoComplete="off"
           />
           <button
@@ -103,7 +106,11 @@ export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = fals
           </button>
         </div>
       )}
-      {error && <p className="animar-despliegue mt-2 text-[13px] font-medium text-error">{error}</p>}
+      {error && (
+        <p id={`${id}-error`} role="alert" className="animar-despliegue mt-2 text-[13px] font-medium text-error">
+          {error}
+        </p>
+      )}
       {!soloLectura && siguienteEjemplo && (
         <button
           type="button"

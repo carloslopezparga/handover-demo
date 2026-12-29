@@ -52,7 +52,7 @@ npm install
 npm run dev
 ```
 
-Se abre en `http://localhost:3000`. `npm run build` la compila y comprueba los tipos; `npm run lint` pasa ESLint. Los datos de ejemplo viven en el `localStorage` del navegador, así que cada navegador tiene su copia; *Reiniciar demo* los deja como al principio.
+Se abre en `http://localhost:3000`. `npm run build` la compila y comprueba los tipos; `npm run lint` pasa ESLint. `npm test` prueba las reglas de la ficha, y `npm run test:navegador`, después de compilar, recorre la demo en un Chrome de verdad siguiendo su guion. Los datos de ejemplo viven en el `localStorage` del navegador, así que cada navegador tiene su copia; *Reiniciar demo* los deja como al principio.
 
 ## Más
 

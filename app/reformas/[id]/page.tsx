@@ -90,7 +90,7 @@ function DetalleTraspaso({ traspaso: t }: { traspaso: Traspaso }) {
 
       {t.estado === "Aceptado" && (
         <Aviso icono={<CheckExito animar={recienAceptado} className="size-6" />} destacado={recienAceptado}>
-          <strong className="font-semibold text-marino">Aceptado</strong> el {formatFechaHora(t.revisadoEn)}. La ficha llegó completa.
+          <strong className="font-semibold text-marino">Aceptado</strong> el {formatFechaHora(t.revisadoEn)}.{!t.camposPendientes?.length && " La ficha llegó completa."}
         </Aviso>
       )}
       {t.estado === "Devuelto a Supply" && t.motivoDevolucion && (

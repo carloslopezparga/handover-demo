@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useStore } from "@/lib/store";
 import { Dialogo } from "../Dialogo";
 import { useNotificar } from "../Notificaciones";
@@ -15,6 +15,7 @@ export function DialogoNuevaVivienda({ abierto, onCerrar }: { abierto: boolean; 
   const [barrio, setBarrio] = useState("");
   const [ciudad, setCiudad] = useState("Madrid");
   const [intentado, setIntentado] = useState(false);
+  const campoDireccion = useRef<HTMLInputElement>(null);
 
   const direccionValida = direccion.trim().length >= 5;
 
@@ -29,7 +30,10 @@ export function DialogoNuevaVivienda({ abierto, onCerrar }: { abierto: boolean; 
   function enviar(e: FormEvent) {
     e.preventDefault();
     setIntentado(true);
-    if (!direccionValida) return;
+    if (!direccionValida) {
+      campoDireccion.current?.focus();
+      return;
+    }
     const id = crearVivienda({ direccion, barrio, ciudad });
     cerrar();
     notificar({ titulo: "Vivienda creada en Lead", descripcion: "Completa la ficha para poder cualificarla." });
@@ -60,13 +64,14 @@ export function DialogoNuevaVivienda({ abierto, onCerrar }: { abierto: boolean; 
             <MarcaObligatorio pendiente={!direccionValida} />
           </label>
           <input
+            ref={campoDireccion}
             id="nv-direccion"
             value={direccion}
             onChange={(e) => setDireccion(e.target.value)}
             placeholder="Calle, número, piso y puerta"
             className={CLASE_INPUT}
             aria-invalid={intentado && !direccionValida}
-            aria-describedby="nv-direccion-error"
+            aria-describedby={intentado && !direccionValida ? "nv-direccion-error" : undefined}
             autoComplete="off"
           />
           {intentado && !direccionValida && (

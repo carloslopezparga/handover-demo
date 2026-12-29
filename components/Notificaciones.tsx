@@ -47,11 +47,30 @@ const ICONOS: Record<Tipo, ReactNode> = {
 export function NotificacionesProvider({ children }: { children: ReactNode }) {
   const [lista, setLista] = useState<NotificacionActiva[]>([]);
   const contador = useRef(0);
+  const relojes = useRef(new Map<number, number>());
 
-  const cerrar = useCallback((id: number) => {
-    setLista((l) => l.map((n) => (n.id === id ? { ...n, saliendo: true } : n)));
-    window.setTimeout(() => setLista((l) => l.filter((n) => n.id !== id)), SALIDA_MS);
+  /** Con el ratón o el foco encima, el aviso espera: si no, su enlace podría irse al ir a pulsarlo. */
+  const parar = useCallback((id: number) => {
+    window.clearTimeout(relojes.current.get(id));
+    relojes.current.delete(id);
   }, []);
+
+  const cerrar = useCallback(
+    (id: number) => {
+      parar(id);
+      setLista((l) => l.map((n) => (n.id === id ? { ...n, saliendo: true } : n)));
+      window.setTimeout(() => setLista((l) => l.filter((n) => n.id !== id)), SALIDA_MS);
+    },
+    [parar],
+  );
+
+  const contar = useCallback(
+    (id: number) => {
+      parar(id);
+      relojes.current.set(id, window.setTimeout(() => cerrar(id), DURACION_MS));
+    },
+    [cerrar, parar],
+  );
 
   const notificar = useCallback(
     (n: Notificacion) => {
@@ -59,9 +78,9 @@ export function NotificacionesProvider({ children }: { children: ReactNode }) {
       // Un aviso a la vez: el anterior sale con su animación y deja sitio al nuevo.
       setLista((l) => [...l.map((x) => (x.saliendo ? x : { ...x, saliendo: true })), { ...n, id }]);
       window.setTimeout(() => setLista((l) => l.filter((x) => !x.saliendo || x.id === id)), SALIDA_MS);
-      window.setTimeout(() => cerrar(id), DURACION_MS);
+      contar(id);
     },
-    [cerrar],
+    [contar],
   );
 
   const valor = useMemo(() => notificar, [notificar]);
@@ -73,7 +92,11 @@ export function NotificacionesProvider({ children }: { children: ReactNode }) {
         {lista.map((n) => (
           <div
             key={n.id}
-            role="status"
+            data-aviso
+            onPointerEnter={() => parar(n.id)}
+            onPointerLeave={() => contar(n.id)}
+            onFocus={() => parar(n.id)}
+            onBlur={() => contar(n.id)}
             className={`sobre-oscuro pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-xl border border-tinta-2 bg-tinta py-3 pr-2 pl-3 text-white shadow-flotante ${n.saliendo ? "aviso-sale" : "aviso-entra"}`}
           >
             <div className="mt-px shrink-0">{ICONOS[n.tipo ?? "exito"]}</div>
