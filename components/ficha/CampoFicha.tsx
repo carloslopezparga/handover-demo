@@ -7,6 +7,7 @@ import { formatEuros, formatNumero, hoyISO, parseNumero } from "@/lib/format";
 import type { DefinicionCampo, Ficha, RespuestaSiNo, ValorCampo } from "@/lib/types";
 import { textoValor, validarCampo } from "@/lib/validation";
 import { CLASE_INPUT, claseBoton, Estado, IconoCompleto, MarcaObligatorio } from "../ui";
+import { elegirConFlechas } from "../teclado";
 import { CampoFotos } from "./CampoFotos";
 
 const TIPOS_GRUPO: DefinicionCampo["tipo"][] = ["siNo", "siNoComentario", "valoracion", "multiSeleccion", "casillas"];
@@ -180,7 +181,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
       const n = parseNumero(texto);
       return (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-          <div role="radiogroup" aria-label={def.etiqueta} className="grid w-full grid-cols-5 rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave sm:w-auto sm:min-w-72">
+          <div role="radiogroup" aria-label={def.etiqueta} onKeyDown={elegirConFlechas} className="grid w-full grid-cols-5 rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave sm:w-auto sm:min-w-72">
             {[1, 2, 3, 4, 5].map((i) => (
               <button
                 key={i}
@@ -188,6 +189,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
                 type="button"
                 role="radio"
                 aria-checked={n === i}
+                tabIndex={i === (n ?? 1) ? 0 : -1}
                 onClick={() => onCambio(i)}
                 className={`${CLASE_SEGMENTO} tabular-nums ${n === i ? "bg-tinta text-white" : "text-tinta hover:bg-fondo-2"}`}
               >
@@ -263,7 +265,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
 
 function SelectorSiNo({ id, valor, onCambio, etiqueta }: { id: string; valor: string; onCambio: (v: string) => void; etiqueta: string }) {
   return (
-    <div role="radiogroup" aria-label={etiqueta} className="inline-flex rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave">
+    <div role="radiogroup" aria-label={etiqueta} onKeyDown={elegirConFlechas} className="inline-flex rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave">
       {[
         { v: "si", e: "Sí" },
         { v: "no", e: "No" },
@@ -274,6 +276,7 @@ function SelectorSiNo({ id, valor, onCambio, etiqueta }: { id: string; valor: st
           type="button"
           role="radio"
           aria-checked={valor === o.v}
+          tabIndex={o.v === (valor || "si") ? 0 : -1}
           onClick={() => onCambio(o.v)}
           className={`${CLASE_SEGMENTO} min-w-20 ${valor === o.v ? "bg-tinta text-white" : "text-tinta hover:bg-fondo-2"}`}
         >
