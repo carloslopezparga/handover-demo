@@ -221,7 +221,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="min-w-0 flex-1">
         {modoPiloto && (
-          <div className="animar-despliegue flex items-center gap-3 border-b border-piloto/25 bg-piloto-claro px-4 py-2 text-sm text-piloto sm:px-6 2xl:px-12">
+          <section aria-label="Aviso del modo piloto" className="animar-despliegue flex items-center gap-3 border-b border-piloto/25 bg-piloto-claro px-4 py-2 text-sm text-piloto sm:px-6 2xl:px-12">
             <TriangleAlert className="size-4 shrink-0" aria-hidden />
             <p className="min-w-0 flex-1">
               <strong className="font-semibold">Modo piloto.</strong>
@@ -231,7 +231,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button type="button" onClick={alternarPiloto} className="shrink-0 rounded font-semibold underline decoration-piloto/40 underline-offset-2 transition-colors hover:decoration-piloto">
               Desactivar
             </button>
-          </div>
+          </section>
         )}
         {errorGuardado && (
           <p className="border-b border-borde bg-fondo-2 px-4 py-2 text-sm text-pizarra sm:px-6 2xl:px-12">

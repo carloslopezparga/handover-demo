@@ -38,6 +38,7 @@ export default function FichaPage() {
   if (!vivienda) {
     return (
       <EstadoVacio
+        nivel="h1"
         ilustracion="busqueda"
         titulo="No encontramos esta vivienda"
         descripcion="Puede que se haya reiniciado la demo o que el enlace no sea correcto."

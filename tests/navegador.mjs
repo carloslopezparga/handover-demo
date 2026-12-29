@@ -3,7 +3,8 @@
 //
 // Sigue el guion de DEMO.md paso a paso, para que lo que promete sea lo que sale, y después repite
 // lo que alguna vez falló: escribir en la ventana de alta, un decimal en el campo devuelto, el modo
-// piloto con un solo hueco, una devolución sin campo y los grupos de opciones con el teclado.
+// piloto con un solo hueco, una devolución sin campo, una dirección que no existe y los grupos de
+// opciones con el teclado.
 // Usa el Chrome instalado (o el de CHROME_PATH).
 
 import assert from "node:assert/strict";
@@ -143,6 +144,13 @@ const pruebas = {
     await p.getByRole("link", { name: "Ver ficha de la vivienda" }).click();
     await p.locator("#lista-pendientes button", { hasText: "Otro" }).click();
     await p.locator("#campo-otro.destello").waitFor();
+  },
+
+  async "una dirección que no existe también tiene título"(p) {
+    for (const [ruta, titulo] of [["/vivienda/VIV-9999", "No encontramos esta vivienda"], ["/reformas/TR-9999", "No encontramos este traspaso"]]) {
+      await p.goto(SITIO + ruta);
+      await p.getByRole("heading", { level: 1, name: titulo }).waitFor();
+    }
   },
 
   async "las opciones y las pestañas se eligen con las flechas"(p) {

@@ -213,12 +213,15 @@ export function EstadoVacio({
   descripcion,
   accion,
   compacto = false,
+  nivel: Titulo = "p",
 }: {
   ilustracion?: NombreIlustracion;
   titulo: string;
   descripcion?: string;
   accion?: ReactNode;
   compacto?: boolean;
+  /** `h1` cuando es lo único que hay en la página: así también tiene título para un lector de pantalla. */
+  nivel?: "h1" | "p";
 }) {
   if (compacto) {
     return (
@@ -233,7 +236,7 @@ export function EstadoVacio({
       <div className="mb-6 flex size-24 items-center justify-center rounded-full bg-fondo">
         <Ilustracion nombre={ilustracion} className="w-20" />
       </div>
-      <p className="font-display text-2xl leading-8 font-semibold tracking-[-0.01em] text-tinta">{titulo}</p>
+      <Titulo className="font-display text-2xl leading-8 font-semibold tracking-[-0.01em] text-tinta">{titulo}</Titulo>
       {descripcion && <p className="mt-2 max-w-sm text-[15px] text-pretty text-secundario">{descripcion}</p>}
       {accion && <div className="mt-8">{accion}</div>}
     </div>
