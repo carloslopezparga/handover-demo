@@ -27,3 +27,5 @@ jobs:
       - run: npm run build
       # The demo in the Chrome of the machine, following its own script (DEMO.md).
       - run: npm run test:navegador
+      - name: the same, in Firefox
+        run: npx playwright-core install --with-deps firefox && NAVEGADOR=firefox npm run test:navegador

@@ -5,12 +5,13 @@
 // lo que alguna vez falló: escribir en la ventana de alta, un decimal en el campo devuelto, el modo
 // piloto con un solo hueco, una devolución sin campo, una dirección que no existe y los grupos de
 // opciones con el teclado.
-// Usa el Chrome instalado (o el de CHROME_PATH).
+// Usa el Chrome instalado (o el de CHROME_PATH). Con NAVEGADOR=firefox, el Firefox de Playwright:
+// `npx playwright-core install firefox`.
 
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { chromium } from "playwright-core";
+import { chromium, firefox } from "playwright-core";
 
 const PUERTO = 3998;
 const SITIO = `http://localhost:${PUERTO}`;
@@ -18,10 +19,13 @@ const MEMORIA = "traspaso-viviendas-supply-demo";
 
 if (!existsSync(".next/BUILD_ID")) throw new Error("No hay nada compilado: npm run build");
 const servidor = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PUERTO)], { stdio: "ignore" });
-const navegador = await chromium.launch({
-  executablePath: process.env.CHROME_PATH,
-  channel: process.env.CHROME_PATH ? undefined : "chrome",
-});
+const navegador =
+  process.env.NAVEGADOR === "firefox"
+    ? await firefox.launch()
+    : await chromium.launch({
+        executablePath: process.env.CHROME_PATH,
+        channel: process.env.CHROME_PATH ? undefined : "chrome",
+      });
 
 async function esperarSitio() {
   for (let i = 0; i < 60; i++) {
