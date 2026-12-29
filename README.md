@@ -14,7 +14,7 @@
 [Live demo](https://handover-demo.vercel.app) (in Spanish) &nbsp;·&nbsp; [Versión en español](README.es.md)
 
 > [!NOTE]
-> **Prototype.** It has no backend and no users, and every person, address and contact in it is made up.
+> **Prototype.** It has no backend and no users, and every person, address, contact and figure in it is made up.
 
 ## The problem it solves
 
@@ -59,6 +59,10 @@ It opens at `http://localhost:3000`. `npm run build` compiles it and checks the 
 [How it works inside](COMO-FUNCIONA.md) and [a script for the demo in six steps](DEMO.md), both in Spanish.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS.
+
+## License
+
+[MIT](LICENSE) © 2026 Carlos López Parga.
 
 ---
 
