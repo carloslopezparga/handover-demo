@@ -4,6 +4,8 @@
 
 **Mensaje central:** «Una ficha única que no deja avanzar si falta un dato crítico y que, al firmar, envía el traspaso a reformas sola. Así eliminamos el 1 de cada 4 traspasos incompletos.»
 
+> Las cifras de «antes» (1 de cada 4 traspasos incompletos, de 2 a 3 días) son de ejemplo, como el resto de los datos. No salen de ninguna empresa.
+
 ## Antes de la llamada (30 segundos)
 
 - Abre la app desplegada (o `npm run dev`) en una ventana a pantalla completa.
@@ -53,9 +55,9 @@ Pulsa **Firmar y enviar a reformas**. La página sube al inicio y aparece el est
 
 **Haz:** abre **Métricas**. Las cifras cuentan hasta su valor y las barras crecen al entrar: deja un segundo antes de hablar.
 
-**Di:** «Medimos si funciona. Fíjate en el desglose de traspasos completos a la primera: todos los que se firmaron con la ficha completa se aceptaron (2 de 2); el único devuelto se firmó en modo piloto saltándose un campo, los m² útiles. Además vemos devoluciones y motivos, fichas completas por etapa y el tiempo firma → traspaso: inmediato, frente a unos 2–3 días estimados antes.»
+**Di:** «Medimos si funciona. Fíjate en el desglose de traspasos completos a la primera: todos los que se firmaron con la ficha completa se aceptaron (2 de 2); el único devuelto se firmó en modo piloto saltándose un campo, los m² útiles. Además vemos devoluciones y motivos, fichas completas por etapa y el tiempo firma → traspaso: inmediato, frente a los 2–3 días de antes.»
 
-> El total (67 %) mezcla ambos casos y aún tiene muy pocos datos; la referencia de ≈75 % es la situación actual (1 de cada 4 incompleto). El desglose es lo que demuestra el efecto del bloqueo.
+> El total (67 %) mezcla ambos casos y aún tiene muy pocos datos; la referencia de ≈75 % es el punto de partida de ejemplo (1 de cada 4 incompleto). El desglose es lo que demuestra el efecto del bloqueo.
 
 **Si vuelves al Embudo** (botón «Volver al embudo» del estado de éxito, o **Embudo** en la barra lateral) justo después de firmar, la tarjeta se desliza desde la columna Firma hasta **Traspasadas** y queda marcada como «Recién traspasada». Es un buen cierre visual para el paso 4 o para el final; solo ocurre la primera vez que se abre el embudo tras firmar (sin recargar la página entre medias).
 

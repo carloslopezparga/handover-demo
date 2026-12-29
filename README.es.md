@@ -14,7 +14,7 @@
 [Probar la demo](https://handover-demo.vercel.app) &nbsp;·&nbsp; [In English](README.md)
 
 > [!NOTE]
-> **Prototipo.** No tiene servidor ni usuarios, y todas las personas, direcciones y contactos que salen son inventados.
+> **Prototipo.** No tiene servidor ni usuarios, y todas las personas, direcciones, contactos y cifras que salen son inventados.
 
 ## El problema que resuelve
 
@@ -59,6 +59,10 @@ Se abre en `http://localhost:3000`. `npm run build` la compila y comprueba los t
 [Cómo funciona por dentro](COMO-FUNCIONA.md) y [un guion de la demo en seis pasos](DEMO.md).
 
 Hecha con Next.js (App Router), TypeScript y Tailwind CSS.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Carlos López Parga.
 
 ---
 

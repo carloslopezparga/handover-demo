@@ -99,7 +99,7 @@ export default function MetricasPage() {
                 />
               )}
             </ul>
-            <p className="mt-6 text-[13px] text-secundario">El total mezcla ambos casos y aún tiene pocos datos; el desglose es lo que muestra el efecto del bloqueo.</p>
+            <p className="mt-6 text-[13px] text-secundario">El total mezcla ambos casos y aún tiene pocos datos; el desglose es lo que muestra el efecto del bloqueo. El «antes» es una cifra de ejemplo.</p>
           </div>
         </Tarjeta>
 
@@ -321,7 +321,7 @@ function EscalaTiempo({ ms }: { ms: number | null }) {
         </li>
         <li className="flex items-center gap-2">
           <span className="h-2 w-4 rounded-full" style={{ background: MARCA.neutra }} aria-hidden />
-          Antes: ≈2–3 días (estimación)
+          Antes: ≈2–3 días (cifra de ejemplo)
         </li>
       </ul>
     </div>
