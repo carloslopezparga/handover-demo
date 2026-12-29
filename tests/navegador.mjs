@@ -153,6 +153,21 @@ const pruebas = {
     }
   },
 
+  async "una palabra larguísima se parte y no se sale de la página"(p) {
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.goto(SITIO);
+    await p.getByRole("button", { name: "Nueva vivienda" }).click();
+    await p.locator("#nv-direccion").fill("Calle".padEnd(80, "larga"));
+    await p.getByRole("button", { name: "Crear y abrir ficha" }).click();
+    await p.waitForURL("**/vivienda/VIV-1032");
+    await p.getByRole("heading", { level: 1 }).waitFor();
+    const sobra = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.equal(await sobra(), 0, "la ficha");
+    await p.goto(SITIO);
+    await p.getByText("Callelarga").waitFor();
+    assert.equal(await sobra(), 0, "el embudo");
+  },
+
   async "las opciones y las pestañas se eligen con las flechas"(p) {
     const foco = () => p.evaluate(() => plano(document.activeElement));
     await p.addInitScript(() => {
