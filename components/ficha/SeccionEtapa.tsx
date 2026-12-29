@@ -36,15 +36,15 @@ export function SeccionEtapa({ etapa, numero, estado, vivienda, abierta, onAlter
   let claseDetalle = "text-secundario-fondo";
   if (estado === "completada") {
     detalle = conPendientes ? "Superada con datos pendientes" : salida ? `Completada el ${formatFecha(salida.fecha)}` : "Completada";
-    if (conPendientes) claseDetalle = "font-medium text-azul";
+    if (conPendientes) claseDetalle = "font-medium text-acento";
   }
 
-  const claseRecuento = !conPendientes ? "text-marino" : estado === "bloqueada" ? "text-secundario-fondo" : "text-azul";
+  const claseRecuento = !conPendientes ? "text-completo" : estado === "bloqueada" ? "text-secundario-fondo" : "text-acento";
 
   return (
     <li id={`etapa-${etapa.id}`} className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-4">
       <span
-        className={`absolute bottom-0 left-[9.5px] w-px transition-colors duration-500 ${primera ? "top-6" : "top-0"} ${estado === "completada" ? "bg-marino/40" : "bg-borde-fuerte"}`}
+        className={`absolute bottom-0 left-[9.5px] w-px transition-colors duration-500 ${primera ? "top-6" : "top-0"} ${estado === "completada" ? "bg-completo/40" : "bg-borde-fuerte"}`}
         aria-hidden
       />
       <div className="pt-[14px]">

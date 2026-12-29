@@ -6,7 +6,7 @@ Sistema común aplicado al prototipo. La fuente de verdad en código es `app/glo
 
 | Token de sistema | Valor | Uso |
 | --- | --- | --- |
-| Fondo | `#0b0b0b` | Fondo de la app y del hero. |
+| Fondo | `#0b0b0b` | Fondo de la app. |
 | Tinta | `#f2ede6` | Texto principal y trazos. |
 | Acento | `#d9a441` (ámbar) | Lo único que pide acción o atención. |
 | Trazo | `1px rgba(242,237,230,.14)` | Bordes, divisores y contornos. |
@@ -16,7 +16,7 @@ Sistema común aplicado al prototipo. La fuente de verdad en código es `app/glo
 
 ## Tokens semánticos
 
-Los nombres heredados se mantienen para no tocar los componentes; cambia su valor. Contrastes WCAG medidos sobre `superficie` (`#141414`) salvo que se indique.
+Cada color se llama por lo que significa. Contrastes WCAG medidos sobre `superficie` (`#141414`) salvo que se indique.
 
 | Token (`--color-*`) | Valor | Significado | Contraste |
 | --- | --- | --- | --- |
@@ -28,10 +28,10 @@ Los nombres heredados se mantienen para no tocar los componentes; cambia su valo
 | `secundario`, `secundario-fondo` | `#a39d94` | Texto secundario | 6,9:1 (6,3:1 sobre `fondo-2`) |
 | `borde` | `rgb(242 237 230 / .14)` | Trazo del sistema | decorativo |
 | `borde-fuerte` | `rgb(242 237 230 / .26)` | Campos de formulario | — |
-| `azul` | `#d9a441` | **Acento ámbar**: acción, pendientes, «Siguiente paso» | 8,2:1 |
-| `azul-hover` | `#e8b95f` | Hover del acento; texto sobre `azul-claro` | 8,4:1 sobre `azul-claro` |
-| `azul-claro` | `#2c2416` | Fondo de atención (tinte ámbar) | — |
-| `marino` | `#7c9a7e` | Completo / aceptado (salvia), siempre con check | 5,9:1; check blanco 3,1:1 |
+| `acento` | `#d9a441` | **Ámbar**: acción, pendientes, «Siguiente paso» | 8,2:1 |
+| `acento-hover` | `#e8b95f` | Hover del acento; texto sobre `acento-claro` | 8,4:1 sobre `acento-claro` |
+| `acento-claro` | `#2c2416` | Fondo de atención (tinte ámbar) | — |
+| `completo` | `#7c9a7e` | Completo / aceptado (salvia), siempre con check | 5,9:1; check blanco 3,1:1 |
 | `error` | `#f07067` | Solo mensajes de campo inválido | 6,3:1 |
 | `piloto` | `#e8834a` | Solo el modo piloto (naranja, distinto del acento) | 6,8:1 |
 | `piloto-claro` | `#2b1b10` | Banda del modo piloto | `piloto` encima 6,1:1 |
@@ -45,7 +45,7 @@ Barra lateral, cabecera móvil y avisos flotantes llevan la clase `.sobre-oscuro
 
 - `tinta` → `#111110` (el propio panel),
 - `pizarra` → `#3a3835` (pista del interruptor apagado),
-- `azul-claro` → `#ecc87e` y `piloto-claro` → `#f4c09f` (texto e iconos claros, 11,6:1 o más).
+- `acento-claro` → `#ecc87e` y `piloto-claro` → `#f4c09f` (texto e iconos claros, 11,6:1 o más).
 
 ## Reglas
 
@@ -58,4 +58,3 @@ Barra lateral, cabecera móvil y avisos flotantes llevan la clase `.sobre-oscuro
 ## Pendiente conocido
 
 - Las imágenes de ejemplo de `public/fotos/` son ilustraciones claras: forman parte de los datos de la demo y no se han tocado.
-- Los nombres de token (`azul`, `marino`) ya no describen su color; renombrarlos exige tocar todas las clases de los componentes y queda fuera de este cambio.

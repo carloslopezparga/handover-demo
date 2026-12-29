@@ -30,7 +30,7 @@ export function textoBotonAvance(v: Vivienda): string {
 function claseBotonAvance(bloqueado: boolean, avisoPiloto: boolean): string {
   if (bloqueado) return "cursor-not-allowed border border-borde bg-fondo-2 text-secundario-fondo";
   if (avisoPiloto) return "bg-piloto text-white shadow-suave hover:brightness-90 active:translate-y-px";
-  return "bg-azul text-white shadow-suave hover:bg-azul-hover active:translate-y-px";
+  return "bg-acento text-white shadow-suave hover:bg-acento-hover active:translate-y-px";
 }
 
 function IconoBoton({ bloqueado, avisoPiloto, esFirma }: { bloqueado: boolean; avisoPiloto: boolean; esFirma: boolean }) {
@@ -51,8 +51,8 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
   return (
     <section id="panel-avance" aria-labelledby="titulo-avance" className="overflow-hidden rounded-xl border border-borde bg-superficie shadow-elevacion">
       <div className="p-5 sm:p-6">
-        <p className="flex items-center gap-2 text-[13px] font-semibold text-azul">
-          <span className="size-1.5 rounded-full bg-azul" aria-hidden />
+        <p className="flex items-center gap-2 text-[13px] font-semibold text-acento">
+          <span className="size-1.5 rounded-full bg-acento" aria-hidden />
           Siguiente paso
         </p>
         <h2 id="titulo-avance" className="mt-2 font-display text-2xl leading-7 font-semibold tracking-[-0.01em] text-tinta">
@@ -64,7 +64,7 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
             <div className="mt-6 flex items-end gap-4" aria-live="polite">
               <span
                 key={pendientes.length}
-                className={`animar-cifra font-display text-[64px] leading-[0.8] font-semibold tracking-[-0.02em] tabular-nums ${avisoPiloto ? "text-piloto" : "text-azul"}`}
+                className={`animar-cifra font-display text-[64px] leading-[0.8] font-semibold tracking-[-0.02em] tabular-nums ${avisoPiloto ? "text-piloto" : "text-acento"}`}
               >
                 {pendientes.length}
               </span>
@@ -93,10 +93,10 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
                     <button
                       type="button"
                       onClick={() => onIrCampo(p.clave)}
-                      className="group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-azul-claro/40"
+                      className="group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-acento-claro/40"
                     >
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-azul-claro/70 text-azul-hover">
-                        {p.devuelto ? <CornerUpLeft className="size-3.5" aria-hidden /> : <span className="size-1.5 rounded-full bg-azul" aria-hidden />}
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-acento-claro/70 text-acento-hover">
+                        {p.devuelto ? <CornerUpLeft className="size-3.5" aria-hidden /> : <span className="size-1.5 rounded-full bg-acento" aria-hidden />}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[15px] leading-5 font-medium text-tinta">{p.etiqueta}</span>
@@ -105,7 +105,7 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
                           {p.devuelto ? "Devuelto por Reformas" : p.motivo}
                         </span>
                       </span>
-                      <ArrowRight className="size-4 shrink-0 text-secundario transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-azul" aria-hidden />
+                      <ArrowRight className="size-4 shrink-0 text-secundario transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-acento" aria-hidden />
                     </button>
                   </li>
                 ))}
@@ -117,7 +117,7 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
             <div className="mt-6 flex items-center gap-4" aria-live="polite">
               <CheckExito className="size-12" />
               <div>
-                <p className="text-[17px] leading-6 font-semibold text-marino">Todo listo</p>
+                <p className="text-[17px] leading-6 font-semibold text-completo">Todo listo</p>
                 <p className="text-sm text-pizarra">
                   {esFirma ? "Ficha completa. Al firmar se envía el traspaso a reformas automáticamente." : `Los campos obligatorios de ${etapaActual} están completos.`}
                 </p>
@@ -165,9 +165,9 @@ export function BarraAvanceMovil({ vivienda, pendientes, modoPiloto, onAvanzar }
           <button
             type="button"
             onClick={() => document.getElementById("panel-avance")?.scrollIntoView({ behavior: comportamientoScroll(), block: "start" })}
-            className={`flex shrink-0 items-center gap-2 rounded text-left text-sm font-semibold ${avisoPiloto ? "text-piloto" : "text-azul"}`}
+            className={`flex shrink-0 items-center gap-2 rounded text-left text-sm font-semibold ${avisoPiloto ? "text-piloto" : "text-acento"}`}
           >
-            <span className={`size-2 rounded-full ${avisoPiloto ? "bg-piloto" : "bg-azul"}`} aria-hidden />
+            <span className={`size-2 rounded-full ${avisoPiloto ? "bg-piloto" : "bg-acento"}`} aria-hidden />
             <span className="underline decoration-current/30 underline-offset-4">
               {pendientes.length === 1 ? "Falta" : "Faltan"}{" "}
               <span key={pendientes.length} className="animar-cifra tabular-nums">

@@ -1,8 +1,8 @@
 // Piezas de interfaz reutilizables: botones, estados, progreso por segmentos, estados vacíos
 // y de carga. Mantienen el mismo aspecto en todas las pantallas.
 //
-// Reglas de color (tokens en app/globals.css): azul solo para lo que pide acción o atención,
-// marino para «completo» (siempre con check), tinta y grises para todo lo demás.
+// Reglas de color (tokens en app/globals.css): el acento, solo para lo que pide acción o atención;
+// la salvia, para «completo» (siempre con check); tinta y grises, para todo lo demás.
 // Radios: 8 px en controles, 12 px en paneles. Espaciado en múltiplos de 4 px.
 
 import { ChevronRight } from "lucide-react";
@@ -11,13 +11,13 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 /** Estilo común de inputs, selects y textareas (40 px de alto en una línea). */
 export const CLASE_INPUT =
-  "block w-full rounded-lg border border-borde-fuerte bg-superficie px-3 py-[7px] text-base leading-6 text-tinta shadow-suave placeholder:text-secundario/80 transition-[border-color,box-shadow] duration-150 hover:border-secundario/60 focus:border-azul focus:outline-none focus:ring-[3px] focus:ring-azul/15 aria-[invalid=true]:border-error aria-[invalid=true]:focus:ring-error/15 disabled:bg-fondo-2 disabled:text-secundario sm:text-[15px]";
+  "block w-full rounded-lg border border-borde-fuerte bg-superficie px-3 py-[7px] text-base leading-6 text-tinta shadow-suave placeholder:text-secundario/80 transition-[border-color,box-shadow] duration-150 hover:border-secundario/60 focus:border-acento focus:outline-none focus:ring-[3px] focus:ring-acento/15 aria-[invalid=true]:border-error aria-[invalid=true]:focus:ring-error/15 disabled:bg-fondo-2 disabled:text-secundario sm:text-[15px]";
 
 type Variante = "primario" | "secundario" | "fantasma";
 type Tamano = "sm" | "md" | "lg";
 
 const VARIANTES: Record<Variante, string> = {
-  primario: "bg-azul text-white shadow-suave hover:bg-azul-hover active:bg-azul-hover disabled:bg-fondo-2 disabled:text-secundario disabled:shadow-none",
+  primario: "bg-acento text-white shadow-suave hover:bg-acento-hover active:bg-acento-hover disabled:bg-fondo-2 disabled:text-secundario disabled:shadow-none",
   secundario: "border border-borde-fuerte bg-superficie text-tinta shadow-suave hover:border-secundario/50 hover:bg-fondo disabled:text-secundario",
   fantasma: "text-pizarra hover:bg-fondo-2 hover:text-tinta",
 };
@@ -46,15 +46,15 @@ export function BotonEnlace({ variante = "secundario", tamano = "md", className 
 export type TonoEstado = "accion" | "completo" | "actual" | "neutro" | "aviso";
 
 const PUNTOS: Record<Exclude<TonoEstado, "completo">, string> = {
-  accion: "bg-azul",
-  actual: "bg-azul ring-[3px] ring-azul/20",
+  accion: "bg-acento",
+  actual: "bg-acento ring-[3px] ring-acento/20",
   neutro: "border-[1.5px] border-secundario",
   aviso: "bg-piloto",
 };
 
 const TEXTOS_ESTADO: Record<TonoEstado, string> = {
-  accion: "text-azul",
-  completo: "text-marino",
+  accion: "text-acento",
+  completo: "text-completo",
   actual: "text-tinta",
   neutro: "text-pizarra",
   aviso: "text-piloto",
@@ -64,11 +64,11 @@ export function Punto({ tono, className = "" }: { tono: Exclude<TonoEstado, "com
   return <span className={`inline-block size-2 shrink-0 rounded-full ${PUNTOS[tono]} ${className}`} aria-hidden />;
 }
 
-/** Check blanco sobre círculo marino: la marca de «completo» (el color nunca va solo). */
+/** Check blanco sobre círculo salvia: la marca de «completo» (el color nunca va solo). */
 export function IconoCompleto({ className = "size-3.5", animar = false, style }: { className?: string; animar?: boolean; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 16 16" className={`shrink-0 ${animar ? "animar-pop" : ""} ${className}`} style={style} aria-hidden>
-      <circle cx="8" cy="8" r="8" className="fill-marino" />
+      <circle cx="8" cy="8" r="8" className="fill-completo" />
       <path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="white" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -85,8 +85,8 @@ export function Estado({ tono, children, className = "", icono, envolver = false
 }
 
 /**
- * Progreso como un trazo fino por campo obligatorio. Los trazos se rellenan en azul con una
- * transición y pasan a marino cuando no queda nada pendiente (`listo` permite exigir más,
+ * Progreso como un trazo fino por campo obligatorio. Los trazos se rellenan en ámbar con una
+ * transición y pasan a salvia cuando no queda nada pendiente (`listo` permite exigir más,
  * p. ej. que no falte nada de etapas anteriores).
  */
 export function Segmentos({ completos, total, listo, className = "", grosor = "h-1" }: { completos: number; total: number; listo?: boolean; className?: string; grosor?: string }) {
@@ -105,7 +105,7 @@ export function Segmentos({ completos, total, listo, className = "", grosor = "h
           <span
             className={`absolute inset-0 origin-left rounded-full transition-[transform,background-color] duration-500 ease-[var(--ease-salida)] ${
               i < completos ? "scale-x-100" : "scale-x-0"
-            } ${completo ? "bg-marino" : "bg-azul"}`}
+            } ${completo ? "bg-completo" : "bg-acento"}`}
             style={{ transitionDelay: `${i * 40}ms` }}
           />
         </span>
@@ -117,11 +117,11 @@ export function Segmentos({ completos, total, listo, className = "", grosor = "h
 /** Etiqueta de formulario. */
 export const CLASE_ETIQUETA = "mb-2 flex items-center text-sm font-medium text-tinta";
 
-/** Indicador sutil de obligatorio: un punto azul junto a la etiqueta mientras falte el dato. */
+/** Indicador sutil de obligatorio: un punto ámbar junto a la etiqueta mientras falte el dato. */
 export function MarcaObligatorio({ pendiente = true }: { pendiente?: boolean }) {
   return (
     <>
-      {pendiente && <span className="animar-pop ml-2 inline-block size-1.5 shrink-0 rounded-full bg-azul" title="Obligatorio" aria-hidden />}
+      {pendiente && <span className="animar-pop ml-2 inline-block size-1.5 shrink-0 rounded-full bg-acento" title="Obligatorio" aria-hidden />}
       <span className="sr-only"> (obligatorio)</span>
     </>
   );
@@ -129,7 +129,7 @@ export function MarcaObligatorio({ pendiente = true }: { pendiente?: boolean }) 
 
 /** Pastilla pequeña (p. ej. «Nuevo», «Etapa actual»). Azul solo si pide atención. */
 export function Pastilla({ children, tono = "neutro", className = "" }: { children: ReactNode; tono?: "atencion" | "neutro"; className?: string }) {
-  const estilo = tono === "atencion" ? "bg-azul-claro text-azul-hover" : "bg-fondo-2 text-pizarra";
+  const estilo = tono === "atencion" ? "bg-acento-claro text-acento-hover" : "bg-fondo-2 text-pizarra";
   return <span className={`inline-flex h-5 items-center rounded-full px-2 text-[12px] leading-none font-semibold whitespace-nowrap ${estilo} ${className}`}>{children}</span>;
 }
 
@@ -154,10 +154,10 @@ export function TituloSeccion({ children, detalle, className = "" }: { children:
 
 export type NombreIlustracion = "casa" | "bandeja" | "busqueda" | "grafico" | "aviso";
 
-/** Ilustraciones de línea para los estados vacíos: trazo gris y un único detalle en azul. */
+/** Ilustraciones de línea para los estados vacíos: trazo gris y un único detalle en ámbar. */
 export function Ilustracion({ nombre, className = "" }: { nombre: NombreIlustracion; className?: string }) {
   const trazo = { stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-  const acento = { ...trazo, stroke: "var(--color-azul)" };
+  const acento = { ...trazo, stroke: "var(--color-acento)" };
   return (
     <svg viewBox="0 0 120 80" className={`text-secundario ${className}`} aria-hidden>
       <path d="M16 70h88" {...trazo} strokeDasharray="1 5" />
@@ -200,7 +200,7 @@ export function Ilustracion({ nombre, className = "" }: { nombre: NombreIlustrac
           <path d="M60 18l28 48H32z" className="fill-fondo-2" stroke="none" />
           <path d="M60 18l28 48H32z" {...trazo} />
           <path d="M60 36v14" {...acento} strokeWidth={2} />
-          <circle cx="60" cy="57" r="1.5" fill="var(--color-azul)" />
+          <circle cx="60" cy="57" r="1.5" fill="var(--color-acento)" />
         </>
       )}
     </svg>
@@ -362,16 +362,16 @@ export function Migas({ items }: { items: { etiqueta: string; href?: string }[] 
 export function CheckExito({
   animar = true,
   className = "size-12",
-  tono = "marino",
+  tono = "completo",
   retraso = 0,
 }: {
   animar?: boolean;
   className?: string;
-  tono?: "marino" | "azul";
+  tono?: "completo" | "acento";
   /** Milisegundos antes de empezar (p. ej. para esperar a que termine un scroll). */
   retraso?: number;
 }) {
-  const fondo = tono === "azul" ? "bg-azul" : "bg-marino";
+  const fondo = tono === "acento" ? "bg-acento" : "bg-completo";
   return (
     <span className={`relative inline-flex shrink-0 items-center justify-center ${className}`} aria-hidden>
       {animar && <span className={`animar-onda absolute inset-0 rounded-full ${fondo}`} style={{ animationDelay: `${retraso + 260}ms` }} />}

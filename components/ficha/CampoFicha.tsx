@@ -45,7 +45,7 @@ export function CampoFicha({ def, valor, ficha, onCambio, enEtapaFutura, soloLec
   return (
     <div
       id={`campo-${def.clave}`}
-      className={`-m-2 rounded-lg p-2 transition-[background-color,box-shadow] ${marcado ? "ring-2 ring-azul/35" : ""} ${ocupaAnchoCompleto(def) ? "@lg:col-span-2" : ""}`}
+      className={`-m-2 rounded-lg p-2 transition-[background-color,box-shadow] ${marcado ? "ring-2 ring-acento/35" : ""} ${ocupaAnchoCompleto(def) ? "@lg:col-span-2" : ""}`}
     >
       <div className="mb-2 flex min-h-5 flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <Etiqueta htmlFor={Etiqueta === "label" ? idInput : undefined} className="flex items-center text-sm leading-5 font-medium text-tinta">
@@ -96,7 +96,7 @@ function EstadoCampo({ def, completo, devuelto }: { def: DefinicionCampo; comple
 function ValorSoloLectura({ def, valor }: { def: DefinicionCampo; valor: ValorCampo }) {
   if (def.tipo === "fotos") return <CampoFotos valor={Array.isArray(valor) ? valor : []} onCambio={() => {}} soloLectura id={`input-${def.clave}`} />;
   const texto = textoValor(def, valor);
-  return <p className={`text-[15px] ${texto === "—" ? "font-medium text-azul" : "text-tinta"}`}>{texto === "—" ? "Sin dato" : texto}</p>;
+  return <p className={`text-[15px] ${texto === "—" ? "font-medium text-acento" : "text-tinta"}`}>{texto === "—" ? "Sin dato" : texto}</p>;
 }
 
 interface PropsEntrada {

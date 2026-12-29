@@ -5,13 +5,12 @@
    * Sistema común (ver .design/DESIGN.md): fondo negro, tinta crema, un solo acento ámbar,
    * trazos de 1 px en crema al 14 % y radio de 18 px en contenedores.
    *
-   * Los nombres de los tokens se mantienen (azul, marino…) para no tocar los componentes;
-   * lo que cambia es su valor. Cada color se sigue usando por su significado:
-   *   azul    → acento ámbar: lo que pide acción o atención (botón principal, campos que faltan,
-   *             «Siguiente paso», pestaña activa, cifras clave)
-   *   marino  → completo / aceptado (salvia), siempre junto a un icono de check
-   *   error   → solo mensajes de campo inválido
-   *   piloto  → solo el modo piloto (naranja, distinto del acento)
+   * Cada color se llama por lo que significa y solo se usa para eso:
+   *   acento    → ámbar: lo que pide acción o atención (botón principal, campos que faltan,
+   *               «Siguiente paso», pestaña activa, cifras clave)
+   *   completo  → salvia: completo o aceptado, siempre junto a un icono de check
+   *   error     → solo mensajes de campo inválido
+   *   piloto    → solo el modo piloto (naranja, distinto del acento)
    * Contrastes medidos sobre --color-superficie salvo que se indique.
    */
   --color-negro: #0b0b0b;
@@ -29,10 +28,10 @@
   --color-secundario: #a39d94; /* texto secundario (6,9:1; 6,3:1 sobre fondo-2) */
   --color-secundario-fondo: #a39d94; /* mismo tono: ya cumple AA sobre fondo y fondo-2 */
 
-  --color-azul: #d9a441; /* acento ámbar (8,2:1) */
-  --color-azul-hover: #e8b95f; /* hover del acento; también texto sobre azul-claro (8,4:1) */
-  --color-azul-claro: #2c2416; /* tinte ámbar oscuro para fondos de atención */
-  --color-marino: #7c9a7e; /* completo (5,9:1 como texto; check blanco encima 3,1:1) */
+  --color-acento: #d9a441; /* acento ámbar (8,2:1) */
+  --color-acento-hover: #e8b95f; /* hover del acento; también texto sobre acento-claro (8,4:1) */
+  --color-acento-claro: #2c2416; /* tinte ámbar oscuro para fondos de atención */
+  --color-completo: #7c9a7e; /* completo (5,9:1 como texto; check blanco encima 3,1:1) */
   --color-error: #f07067; /* 6,3:1 */
   --color-piloto: #e8834a; /* 6,8:1 */
   --color-piloto-claro: #2b1b10; /* banda del modo piloto */
@@ -70,7 +69,7 @@
 .sobre-oscuro {
   --color-tinta: #111110; /* el panel */
   --color-pizarra: #3a3835; /* pista del interruptor apagado */
-  --color-azul-claro: #ecc87e; /* icono activo y enlaces (11,8:1) */
+  --color-acento-claro: #ecc87e; /* icono activo y enlaces (11,8:1) */
   --color-piloto-claro: #f4c09f; /* texto «Avisa sin bloquear» (11,6:1) */
 }
 
@@ -83,7 +82,7 @@ header.sobre-oscuro {
 }
 
 /* Texto sobre rellenos claros (ámbar, naranja piloto, segmento activo en crema): negro del sistema */
-:where(.bg-azul, .bg-piloto, .bg-tinta, .bg-tinta\/75).text-white:not(.sobre-oscuro) {
+:where(.bg-acento, .bg-piloto, .bg-tinta, .bg-tinta\/75).text-white:not(.sobre-oscuro) {
   --color-white: var(--color-negro);
 }
 
@@ -116,18 +115,18 @@ body {
 }
 
 ::selection {
-  background: var(--color-azul-claro);
+  background: var(--color-acento-claro);
 }
 
 /* Foco visible y coherente en todo lo interactivo (los inputs tienen su propio anillo) */
 :where(a, button, summary, select, [role="switch"], [role="tab"], [role="radio"], [tabindex]):focus-visible {
-  outline: 2px solid var(--color-azul);
+  outline: 2px solid var(--color-acento);
   outline-offset: 2px;
 }
 
-/* Sobre superficies oscuras el foco va en azul claro para que se vea */
+/* Sobre superficies oscuras el foco va en ámbar claro para que se vea */
 .sobre-oscuro :where(a, button, [role="switch"]):focus-visible {
-  outline-color: var(--color-azul-claro);
+  outline-color: var(--color-acento-claro);
 }
 
 /*
@@ -303,12 +302,12 @@ body {
 /* Resalte breve en el acento al saltar a un campo desde la lista de pendientes */
 @keyframes destello {
   0% {
-    background-color: var(--color-azul-claro);
-    box-shadow: 0 0 0 2px var(--color-azul);
+    background-color: var(--color-acento-claro);
+    box-shadow: 0 0 0 2px var(--color-acento);
   }
   70% {
-    background-color: color-mix(in oklab, var(--color-azul-claro) 60%, transparent);
-    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-azul) 50%, transparent);
+    background-color: color-mix(in oklab, var(--color-acento-claro) 60%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-acento) 50%, transparent);
   }
   100% {
     background-color: transparent;
@@ -324,7 +323,7 @@ body {
 @keyframes halo {
   0%,
   45% {
-    box-shadow: 0 0 0 2px var(--color-azul), 0 8px 24px -6px color-mix(in oklab, var(--color-azul) 35%, transparent);
+    box-shadow: 0 0 0 2px var(--color-acento), 0 8px 24px -6px color-mix(in oklab, var(--color-acento) 35%, transparent);
   }
   100% {
     box-shadow: 0 0 0 2px transparent, 0 8px 24px -6px transparent;

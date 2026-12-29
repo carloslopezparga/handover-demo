@@ -81,12 +81,12 @@ export default function EmbudoPage() {
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="tabular-nums">{plural(enEmbudo.length, "vivienda")} en el embudo</span>
             {conPendientes > 0 ? (
-              <span className="inline-flex items-center gap-2 font-medium text-azul tabular-nums">
+              <span className="inline-flex items-center gap-2 font-medium text-acento tabular-nums">
                 <Punto tono="accion" />
                 {plural(conPendientes, "ficha")} con campos pendientes
               </span>
             ) : (
-              <span className="inline-flex items-center gap-2 font-medium text-marino">
+              <span className="inline-flex items-center gap-2 font-medium text-completo">
                 <IconoCompleto />
                 Todas las fichas completas
               </span>

@@ -28,7 +28,7 @@ const SALIDA_MS = 180;
 
 const ICONOS: Record<Tipo, ReactNode> = {
   exito: (
-    <span className="animar-pop flex size-6 items-center justify-center rounded-full bg-azul text-white" style={{ "--retraso": "120ms" } as CSSProperties}>
+    <span className="animar-pop flex size-6 items-center justify-center rounded-full bg-acento text-white" style={{ "--retraso": "120ms" } as CSSProperties}>
       <Check className="size-3.5" aria-hidden />
     </span>
   ),
@@ -107,7 +107,7 @@ export function NotificacionesProvider({ children }: { children: ReactNode }) {
                 <Link
                   href={n.accion.href}
                   onClick={() => cerrar(n.id)}
-                  className="mt-2 inline-flex items-center gap-1 rounded text-sm font-semibold text-azul-claro underline decoration-azul-claro/40 underline-offset-4 transition-colors hover:decoration-azul-claro"
+                  className="mt-2 inline-flex items-center gap-1 rounded text-sm font-semibold text-acento-claro underline decoration-acento-claro/40 underline-offset-4 transition-colors hover:decoration-acento-claro"
                 >
                   {n.accion.etiqueta}
                 </Link>

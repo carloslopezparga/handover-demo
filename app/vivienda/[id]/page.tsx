@@ -184,7 +184,7 @@ function FichaVivienda({ vivienda: v }: { vivienda: Vivienda }) {
               />
             ))}
             <li className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-4">
-              <span className={`absolute top-0 left-[9.5px] h-6 w-px ${soloLectura ? "bg-marino/40" : "bg-borde-fuerte"}`} aria-hidden />
+              <span className={`absolute top-0 left-[9.5px] h-6 w-px ${soloLectura ? "bg-completo/40" : "bg-borde-fuerte"}`} aria-hidden />
               <div className="pt-[14px]">
                 <NodoFinal traspasada={soloLectura} />
               </div>
@@ -214,7 +214,7 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
       <div className="animar-entrada mb-8 flex items-start gap-3 rounded-xl border border-borde bg-superficie px-4 py-3 sm:px-5" role="status">
         <IconoCompleto className="mt-0.5 size-5" animar />
         <p className="text-[15px] text-pizarra">
-          <strong className="font-semibold text-marino">Corrección hecha:</strong> «{d.campoEtiqueta}» ya está revisado. Cuando la ficha esté completa, vuelve a firmar para enviar un nuevo traspaso.
+          <strong className="font-semibold text-completo">Corrección hecha:</strong> «{d.campoEtiqueta}» ya está revisado. Cuando la ficha esté completa, vuelve a firmar para enviar un nuevo traspaso.
         </p>
       </div>
     );
@@ -223,11 +223,11 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
     // Si el motivo no es un campo («Otro motivo»), la lista de lo que falta trae hasta aquí.
     <section
       id={existeCampo ? undefined : `campo-${d.campo}`}
-      className="animar-entrada relative mb-8 overflow-hidden rounded-xl border border-azul/30 bg-superficie p-4 pl-5 shadow-suave sm:p-6 sm:pl-7"
+      className="animar-entrada relative mb-8 overflow-hidden rounded-xl border border-acento/30 bg-superficie p-4 pl-5 shadow-suave sm:p-6 sm:pl-7"
       role="alert"
     >
-      <span className="absolute inset-y-0 left-0 w-1 bg-azul" aria-hidden />
-      <p className="flex flex-wrap items-center gap-x-2 text-[13px] font-semibold text-azul">
+      <span className="absolute inset-y-0 left-0 w-1 bg-acento" aria-hidden />
+      <p className="flex flex-wrap items-center gap-x-2 text-[13px] font-semibold text-acento">
         <CornerUpLeft className="size-3.5" aria-hidden />
         Devuelta por Reformas
         <span className="font-normal text-secundario tabular-nums">· {formatFechaHora(d.fecha)}</span>
@@ -258,7 +258,7 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
 function BannerTraspasada({ traspaso, recien }: { traspaso: Traspaso; recien: boolean }) {
   return (
     <section
-      className={`animar-entrada mb-8 flex flex-col gap-5 rounded-xl border bg-superficie p-5 sm:flex-row sm:items-center sm:p-6 ${recien ? "border-marino/25 shadow-elevacion" : "border-borde"}`}
+      className={`animar-entrada mb-8 flex flex-col gap-5 rounded-xl border bg-superficie p-5 sm:flex-row sm:items-center sm:p-6 ${recien ? "border-completo/25 shadow-elevacion" : "border-borde"}`}
       role={recien ? "status" : undefined}
     >
       <CheckExito animar={recien} retraso={recien ? 300 : 0} className={recien ? "size-14" : "size-10"} />

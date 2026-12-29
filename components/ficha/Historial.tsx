@@ -14,7 +14,7 @@ export function Historial({ eventos }: { eventos: EventoHistorial[] }) {
       <ol className="divide-y divide-borde">
         {ordenados.map((e, i) => (
           <li key={e.id} className="flex items-start gap-3 py-3">
-            <span className={`mt-[7px] size-1.5 shrink-0 rounded-full ${i === 0 ? "bg-azul" : "bg-borde-fuerte"}`} aria-hidden />
+            <span className={`mt-[7px] size-1.5 shrink-0 rounded-full ${i === 0 ? "bg-acento" : "bg-borde-fuerte"}`} aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium text-tinta">{e.desde ? `${NOMBRE_ESTADO[e.desde]} → ${NOMBRE_ESTADO[e.hasta]}` : `Alta en ${NOMBRE_ESTADO[e.hasta]}`}</p>
               {e.nota && <p className="text-[13px] text-secundario">{e.nota}</p>}

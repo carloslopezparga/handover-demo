@@ -4,7 +4,6 @@ Documentación del sistema visual de este repositorio.
 
 - [`DESIGN.md`](./DESIGN.md): tokens, contrastes y reglas de uso.
 - Código: `app/globals.css` (tokens en `@theme` y ámbito `.sobre-oscuro`) y `app/layout.tsx` (fuentes Syne e Instrument Sans).
-- Hero del README: [`docs/hero.svg`](../docs/hero.svg), SVG de texto de 1200 × 400 con los mismos colores.
 
 ## Cambiar un color
 
