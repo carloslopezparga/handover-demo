@@ -79,7 +79,7 @@ export function Estado({ tono, children, className = "", icono, envolver = false
   return (
     <span className={`inline-flex items-center gap-2 text-[13px] font-medium ${envolver ? "" : "whitespace-nowrap"} ${TEXTOS_ESTADO[tono]} ${className}`}>
       {icono ?? (tono === "completo" ? <IconoCompleto /> : <Punto tono={tono} />)}
-      {children}
+      <span>{children}</span>
     </span>
   );
 }

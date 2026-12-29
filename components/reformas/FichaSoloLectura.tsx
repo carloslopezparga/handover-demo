@@ -13,7 +13,7 @@ function Valor({ def, ficha }: { def: DefinicionCampo; ficha: Ficha }) {
     return (
       <span className="inline-flex items-center gap-2 font-medium text-acento">
         <Punto tono="accion" />
-        {r.vacio ? "Sin dato" : `${textoValor(def, valor)} · ${r.error}`}
+        <span>{r.vacio ? "Sin dato" : `${textoValor(def, valor)} · ${r.error}`}</span>
       </span>
     );
   }
@@ -36,7 +36,7 @@ export function FichaSoloLectura({ ficha, resaltar, fotosEnResumen = false }: Pr
         <section key={etapa.id} className="grid gap-2 px-4 py-6 sm:px-6 md:grid-cols-[176px_minmax(0,1fr)] md:gap-8">
           <h3 className="flex items-center gap-2 self-start font-display text-[17px] font-semibold tracking-[-0.01em] text-tinta md:pt-1.5">
             <span className="flex size-5 items-center justify-center rounded-full bg-fondo-2 text-[11px] font-semibold text-pizarra tabular-nums">{i + 1}</span>
-            {etapa.nombre}
+            <span>{etapa.nombre}</span>
           </h3>
           <dl>
             {etapa.campos.map((c) =>

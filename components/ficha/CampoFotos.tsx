@@ -69,7 +69,7 @@ export function CampoFotos({ id, valor, onCambio, minimo = 1, soloLectura = fals
       ) : (
         <div className="flex items-center gap-3 rounded-lg border border-dashed border-borde-fuerte px-4 py-6 text-sm text-secundario">
           <ImagePlus className="size-5 shrink-0" aria-hidden />
-          {soloLectura ? "Sin fotos" : `Todavía no hay fotos. Añade al menos ${minimo}.`}
+          <span>{soloLectura ? "Sin fotos" : `Todavía no hay fotos. Añade al menos ${minimo}.`}</span>
         </div>
       )}
 

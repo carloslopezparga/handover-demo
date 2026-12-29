@@ -62,8 +62,7 @@ function DetalleTraspaso({ traspaso: t }: { traspaso: Traspaso }) {
             {(t.ficha.direccion as string) || "Sin dirección"}
           </h1>
           <p className="mt-2 text-[15px] text-secundario-fondo">
-            {[t.ficha.barrio, t.ficha.ciudad].filter(Boolean).join(", ")} · Recibido {formatFechaHora(t.creadoEn)} (
-            {formatDuracion(new Date(t.creadoEn).getTime() - new Date(t.firmadoEn).getTime()).toLowerCase()} tras la firma) ·{" "}
+            <span>{`${[t.ficha.barrio, t.ficha.ciudad].filter(Boolean).join(", ")} · Recibido ${formatFechaHora(t.creadoEn)} (${formatDuracion(new Date(t.creadoEn).getTime() - new Date(t.firmadoEn).getTime()).toLowerCase()} tras la firma) · `}</span>
             <Link href={`/vivienda/${t.viviendaId}`} className="rounded font-medium text-tinta underline decoration-tinta/25 underline-offset-4 transition-colors hover:decoration-tinta">
               Ver ficha en Supply
             </Link>
@@ -91,18 +90,21 @@ function DetalleTraspaso({ traspaso: t }: { traspaso: Traspaso }) {
 
       {t.estado === "Aceptado" && (
         <Aviso icono={<CheckExito animar={recienAceptado} className="size-6" />} destacado={recienAceptado}>
-          <strong className="font-semibold text-completo">Aceptado</strong> el {formatFechaHora(t.revisadoEn)}.{!t.camposPendientes?.length && " La ficha llegó completa."}
+          <strong className="font-semibold text-completo">Aceptado</strong>
+          <span>{` el ${formatFechaHora(t.revisadoEn)}.${!t.camposPendientes?.length ? " La ficha llegó completa." : ""}`}</span>
         </Aviso>
       )}
       {t.estado === "Devuelto a Supply" && t.motivoDevolucion && (
         <Aviso icono={<CornerUpLeft className="mt-1 size-4 text-pizarra" aria-hidden />}>
-          <strong className="font-semibold text-tinta">Devuelto a Supply</strong> el {formatFechaHora(t.revisadoEn)} · Campo: {t.motivoDevolucion.campoEtiqueta}
-          <span className="mt-1 block">«{t.motivoDevolucion.comentario}»</span>
+          <strong className="font-semibold text-tinta">Devuelto a Supply</strong>
+          <span>{` el ${formatFechaHora(t.revisadoEn)} · Campo: ${t.motivoDevolucion.campoEtiqueta}`}</span>
+          <span className="mt-1 block">{`«${t.motivoDevolucion.comentario}»`}</span>
         </Aviso>
       )}
       {t.camposPendientes && t.camposPendientes.length > 0 && (
         <Aviso icono={<TriangleAlert className="mt-1 size-4" aria-hidden />} piloto>
-          <strong className="font-semibold">Firmado en modo piloto con campos pendientes:</strong> {t.camposPendientes.join(", ")}.
+          <strong className="font-semibold">Firmado en modo piloto con campos pendientes:</strong>
+          <span>{` ${t.camposPendientes.join(", ")}.`}</span>
         </Aviso>
       )}
 
@@ -110,7 +112,7 @@ function DetalleTraspaso({ traspaso: t }: { traspaso: Traspaso }) {
         <TituloSeccion detalle="Lo que el equipo de obra necesita para empezar.">Resumen para obra</TituloSeccion>
         <ResumenObra ficha={t.ficha} />
         <h3 className="mt-8 mb-3 text-sm font-medium text-tinta">
-          Fotos <span className="font-normal text-secundario tabular-nums">· {fotos.length}</span>
+          Fotos <span className="font-normal text-secundario tabular-nums">{`· ${fotos.length}`}</span>
         </h3>
         <CampoFotos id="fotos-traspaso" valor={fotos} onCambio={() => {}} soloLectura />
       </section>

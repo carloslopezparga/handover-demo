@@ -49,8 +49,8 @@ export function CampoFicha({ def, valor, ficha, onCambio, enEtapaFutura, soloLec
     >
       <div className="mb-2 flex min-h-5 flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <Etiqueta htmlFor={Etiqueta === "label" ? idInput : undefined} className="flex items-center text-sm leading-5 font-medium text-tinta">
-          {def.etiqueta}
-          {def.unidad && def.tipo !== "moneda" && <span className="sr-only"> ({def.unidad})</span>}
+          <span>{def.etiqueta}</span>
+          {def.unidad && def.tipo !== "moneda" && <span className="sr-only">{` (${def.unidad})`}</span>}
           {def.obligatorio && <MarcaObligatorio pendiente={pendiente && !marcado} />}
         </Etiqueta>
         <EstadoCampo def={def} completo={r.completo} devuelto={marcado} />
@@ -65,11 +65,11 @@ export function CampoFicha({ def, valor, ficha, onCambio, enEtapaFutura, soloLec
       {!soloLectura && (mostrarError || def.ayuda) && (
         <p id={idAyuda} className={`mt-2 flex items-start gap-1.5 text-[13px] leading-5 ${mostrarError ? "animar-despliegue font-medium text-error" : "text-secundario"}`}>
           {mostrarError && <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />}
-          {mostrarError ? r.error : def.ayuda}
+          <span>{mostrarError ? r.error : def.ayuda}</span>
         </p>
       )}
       {!soloLectura && def.tipo === "moneda" && r.completo && formatNumero(valor as string) !== String(valor).trim() && (
-        <p className="mt-2 text-[13px] text-secundario tabular-nums">= {formatEuros(valor as string)}</p>
+        <p className="mt-2 text-[13px] text-secundario tabular-nums">{`= ${formatEuros(valor as string)}`}</p>
       )}
     </div>
   );
@@ -237,7 +237,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
                 }`}
               >
                 {activo && <Check className="animar-pop size-3.5" aria-hidden />}
-                {o.etiqueta}
+                <span>{o.etiqueta}</span>
               </button>
             );
           })}
@@ -258,7 +258,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
                 onChange={(e) => onCambio(e.target.checked ? [...lista, o.valor] : lista.filter((x) => x !== o.valor))}
                 className="size-[18px] cursor-pointer rounded accent-tinta"
               />
-              {o.etiqueta}
+              <span>{o.etiqueta}</span>
             </label>
           ))}
         </div>

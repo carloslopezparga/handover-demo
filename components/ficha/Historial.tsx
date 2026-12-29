@@ -21,7 +21,7 @@ export function Historial({ eventos }: { eventos: EventoHistorial[] }) {
               {e.camposPendientes && e.camposPendientes.length > 0 && (
                 <p className="mt-1 flex items-center gap-2 text-[13px] font-medium text-piloto">
                   <span className="size-1.5 shrink-0 rounded-full bg-piloto" aria-hidden />
-                  Pendientes: {e.camposPendientes.join(", ")}
+                  <span>{`Pendientes: ${e.camposPendientes.join(", ")}`}</span>
                 </p>
               )}
             </div>

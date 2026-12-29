@@ -75,7 +75,7 @@ export function SeccionEtapa({ etapa, numero, estado, vivienda, abierta, onAlter
                 <span key={completos} className="animar-cifra">
                   {completos}
                 </span>
-                /{total}
+                <span>{`/${total}`}</span>
                 <span className="sr-only"> campos obligatorios completos</span>
               </span>
             </span>

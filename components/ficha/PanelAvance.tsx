@@ -69,17 +69,17 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
                 {pendientes.length}
               </span>
               <p className="text-[15px] leading-5 text-pizarra">
-                {pendientes.length === 1 ? "campo obligatorio" : "campos obligatorios"}
+                <span>{pendientes.length === 1 ? "campo obligatorio" : "campos obligatorios"}</span>
                 <br />
-                {bloqueado ? "sin completar" : "pendientes (modo piloto)"}
+                <span>{bloqueado ? "sin completar" : "pendientes (modo piloto)"}</span>
               </p>
             </div>
 
             <div className="mt-6">
               <p className="mb-2 flex items-baseline justify-between gap-2 text-[13px]">
-                <span className="text-secundario">Obligatorios de {etapaActual}</span>
+                <span className="text-secundario">{`Obligatorios de ${etapaActual}`}</span>
                 <span className="font-semibold text-pizarra tabular-nums">
-                  {completos} de {total}
+                  {`${completos} de ${total}`}
                 </span>
               </p>
               <Segmentos completos={completos} total={total} listo={false} grosor="h-1.5" />
@@ -101,8 +101,7 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
                       <span className="min-w-0 flex-1">
                         <span className="block text-[15px] leading-5 font-medium text-tinta">{p.etiqueta}</span>
                         <span className="block text-[13px] leading-5 text-secundario-fondo">
-                          {p.etapaId !== vivienda.etapa && `${p.etapaNombre} · `}
-                          {p.devuelto ? "Devuelto por Reformas" : p.motivo}
+                          {`${p.etapaId !== vivienda.etapa ? `${p.etapaNombre} · ` : ""}${p.devuelto ? "Devuelto por Reformas" : p.motivo}`}
                         </span>
                       </span>
                       <ArrowRight className="size-4 shrink-0 text-secundario transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-acento" aria-hidden />
@@ -137,7 +136,7 @@ export function PanelAvance({ vivienda, pendientes, modoPiloto, onAvanzar, onIrC
           className={`group inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold transition-[background-color,color,filter,transform] duration-150 ${claseBotonAvance(bloqueado, avisoPiloto)}`}
         >
           <IconoBoton bloqueado={bloqueado} avisoPiloto={avisoPiloto} esFirma={esFirma} />
-          {textoBotonAvance(vivienda)}
+          <span>{textoBotonAvance(vivienda)}</span>
         </button>
         <p className="mt-3 text-center text-[13px] text-balance text-secundario">
           {bloqueado
@@ -169,7 +168,7 @@ export function BarraAvanceMovil({ vivienda, pendientes, modoPiloto, onAvanzar }
           >
             <span className={`size-2 rounded-full ${avisoPiloto ? "bg-piloto" : "bg-acento"}`} aria-hidden />
             <span className="underline decoration-current/30 underline-offset-4">
-              {pendientes.length === 1 ? "Falta" : "Faltan"}{" "}
+              <span>{`${pendientes.length === 1 ? "Falta" : "Faltan"} `}</span>
               <span key={pendientes.length} className="animar-cifra tabular-nums">
                 {pendientes.length}
               </span>

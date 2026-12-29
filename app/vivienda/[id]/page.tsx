@@ -134,7 +134,7 @@ function FichaVivienda({ vivienda: v }: { vivienda: Vivienda }) {
             {(v.ficha.direccion as string) || "Sin dirección"}
           </h1>
           <p className="mt-2 text-[15px] text-secundario-fondo">
-            {zona && `${zona} · `}Alta el {formatFecha(v.creadaEn)}
+            {`${zona ? `${zona} · ` : ""}Alta el ${formatFecha(v.creadaEn)}`}
           </p>
         </div>
         <div className="shrink-0 sm:pt-3">
@@ -144,7 +144,7 @@ function FichaVivienda({ vivienda: v }: { vivienda: Vivienda }) {
             </Estado>
           ) : (
             <Estado tono="actual" className="rounded-full border border-borde bg-superficie py-1.5 pr-3 pl-2.5 text-sm shadow-suave">
-              {NOMBRE_ESTADO[v.etapa]} · etapa {indiceEtapa(v.etapa) + 1} de {ETAPAS.length}
+              {`${NOMBRE_ESTADO[v.etapa]} · etapa ${indiceEtapa(v.etapa) + 1} de ${ETAPAS.length}`}
             </Estado>
           )}
         </div>
@@ -214,7 +214,8 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
       <div className="animar-entrada mb-8 flex items-start gap-3 rounded-xl border border-borde bg-superficie px-4 py-3 sm:px-5" role="status">
         <IconoCompleto className="mt-0.5 size-5" animar />
         <p className="text-[15px] text-pizarra">
-          <strong className="font-semibold text-completo">Corrección hecha:</strong> «{d.campoEtiqueta}» ya está revisado. Cuando la ficha esté completa, vuelve a firmar para enviar un nuevo traspaso.
+          <strong className="font-semibold text-completo">Corrección hecha:</strong>
+          <span>{` «${d.campoEtiqueta}» ya está revisado. Cuando la ficha esté completa, vuelve a firmar para enviar un nuevo traspaso.`}</span>
         </p>
       </div>
     );
@@ -230,10 +231,10 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
       <p className="flex flex-wrap items-center gap-x-2 text-[13px] font-semibold text-acento">
         <CornerUpLeft className="size-3.5" aria-hidden />
         Devuelta por Reformas
-        <span className="font-normal text-secundario tabular-nums">· {formatFechaHora(d.fecha)}</span>
+        <span className="font-normal text-secundario tabular-nums">{`· ${formatFechaHora(d.fecha)}`}</span>
       </p>
       <p className="mt-2 font-display text-[22px] leading-7 font-semibold tracking-[-0.01em] text-tinta">{d.campoEtiqueta}</p>
-      <p className="mt-1 max-w-3xl text-[15px] text-pizarra">«{d.comentario}»</p>
+      <p className="mt-1 max-w-3xl text-[15px] text-pizarra">{`«${d.comentario}»`}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {existeCampo && (
           <Boton tamano="sm" onClick={() => onIrCampo(d.campo)}>
@@ -247,7 +248,7 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
           href={`/reformas/${d.traspasoId}`}
           className="rounded text-sm font-medium text-pizarra underline decoration-pizarra/30 underline-offset-4 transition-colors hover:text-tinta hover:decoration-tinta/60 sm:ml-2"
         >
-          Ver traspaso {d.traspasoId}
+          {`Ver traspaso ${d.traspasoId}`}
         </Link>
       </div>
     </section>
@@ -264,7 +265,7 @@ function BannerTraspasada({ traspaso, recien }: { traspaso: Traspaso; recien: bo
       <CheckExito animar={recien} retraso={recien ? 300 : 0} className={recien ? "size-14" : "size-10"} />
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-[13px] font-semibold text-secundario tabular-nums">Traspaso {traspaso.id}</span>
+          <span className="text-[13px] font-semibold text-secundario tabular-nums">{`Traspaso ${traspaso.id}`}</span>
           <InsigniaTraspaso estado={traspaso.estado} />
         </p>
         <h2 className="mt-1 font-display text-2xl leading-8 font-semibold tracking-[-0.01em] text-tinta">
