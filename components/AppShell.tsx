@@ -288,7 +288,7 @@ function EnlaceSuperior({ item, activo, contador }: { item: ItemNav; activo: boo
         activo ? "text-white after:bg-acento" : "text-white/70 after:bg-transparent hover:text-white"
       }`}
     >
-      {item.etiqueta}
+      <span>{item.etiqueta}</span>
       {contador > 0 && <Contador n={contador} />}
     </Link>
   );

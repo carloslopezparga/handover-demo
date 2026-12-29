@@ -45,12 +45,12 @@ function PieEnEmbudo({ vivienda }: { vivienda: Vivienda }) {
       <div className="flex items-center gap-2">
         <Segmentos completos={completos} total={total} listo={pendientes.length === 0} className="flex-1" />
         <span className="text-[12px] font-semibold text-pizarra tabular-nums">
-          {completos}/{total}
+          {`${completos}/${total}`}
         </span>
       </div>
       {devuelta ? (
         <Estado tono="accion" envolver icono={<CornerUpLeft className="size-3.5 shrink-0" aria-hidden />}>
-          Devuelta: {vivienda.devolucion!.campoEtiqueta}
+          {`Devuelta: ${vivienda.devolucion!.campoEtiqueta}`}
         </Estado>
       ) : pendientes.length > 0 ? (
         <span title={pendientes.map((p) => p.etiqueta).join(", ")} className="block">

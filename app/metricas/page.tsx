@@ -72,8 +72,8 @@ export default function MetricasPage() {
           <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-2">
             <Cifra valor={porcentaje(m.pctALaPrimera)} unidad="%" grande clave />
             <p className="pb-2 text-[15px] text-pizarra tabular-nums">
-              {m.aceptadosALaPrimera} de {plural(m.primerosRevisados, "revisado")}
-              {m.pendientesRevision > 0 && <span className="text-secundario"> · {m.pendientesRevision} pendiente{m.pendientesRevision === 1 ? "" : "s"} de revisión</span>}
+              <span>{`${m.aceptadosALaPrimera} de ${plural(m.primerosRevisados, "revisado")}`}</span>
+              {m.pendientesRevision > 0 && <span className="text-secundario">{` · ${m.pendientesRevision} pendiente${m.pendientesRevision === 1 ? "" : "s"} de revisión`}</span>}
             </p>
           </div>
 
@@ -236,7 +236,7 @@ function FilaComparacion({
       <div className="min-w-0">
         <p className="flex items-center gap-2 text-sm font-medium text-tinta">
           {marca ?? <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden />}
-          {etiqueta}
+          <span>{etiqueta}</span>
         </p>
         <p className="pl-[22px] text-[13px] text-secundario">{detalle}</p>
       </div>
@@ -317,7 +317,7 @@ function EscalaTiempo({ ms }: { ms: number | null }) {
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-pizarra">
         <li className="flex items-center gap-2">
           <span className="size-2.5 rounded-full" style={{ background: MARCA.clave }} aria-hidden />
-          Ahora: {ms == null ? "—" : formatDuracion(ms).toLowerCase()}
+          <span>{`Ahora: ${ms == null ? "—" : formatDuracion(ms).toLowerCase()}`}</span>
         </li>
         <li className="flex items-center gap-2">
           <span className="h-2 w-4 rounded-full" style={{ background: MARCA.neutra }} aria-hidden />

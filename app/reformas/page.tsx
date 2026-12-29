@@ -61,7 +61,7 @@ export default function BandejaReformasPage() {
                 activo ? "text-tinta after:bg-acento" : "text-secundario-fondo after:bg-transparent hover:text-tinta"
               }`}
             >
-              {f.etiqueta}
+              <span>{f.etiqueta}</span>
               <span
                 className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] font-semibold tabular-nums transition-colors ${
                   activo ? "bg-acento-claro text-acento-hover" : "bg-fondo-2 text-secundario-fondo"
@@ -96,16 +96,16 @@ export default function BandejaReformasPage() {
                         <InsigniaTraspaso estado={t.estado} />
                         {nuevo && <Pastilla tono="atencion">Nuevo</Pastilla>}
                         <span className="text-[13px] text-secundario-fondo tabular-nums">
-                          {t.id} · recibido {formatFechaHora(t.creadoEn)}
+                          {`${t.id} · recibido ${formatFechaHora(t.creadoEn)}`}
                         </span>
                       </div>
                       <p className="mt-2 text-base leading-6 font-semibold text-tinta">
-                        {(t.ficha.direccion as string) || "Sin dirección"}
+                        <span>{(t.ficha.direccion as string) || "Sin dirección"}</span>
                         {t.ficha.barrio ? <span className="block font-normal text-secundario-fondo sm:ml-2 sm:inline">{t.ficha.barrio as string}</span> : null}
                       </p>
                       <p className="mt-1 text-sm text-pizarra">
                         {partidas.length > 0 ? (
-                          partidas.map((p) => PARTIDAS_REFORMA.find((x) => x.valor === p)?.etiqueta ?? p).join(" · ")
+                          <span>{partidas.map((p) => PARTIDAS_REFORMA.find((x) => x.valor === p)?.etiqueta ?? p).join(" · ")}</span>
                         ) : (
                           <span className="inline-flex items-center gap-2 font-medium text-acento">
                             <Punto tono="accion" />
@@ -115,7 +115,8 @@ export default function BandejaReformasPage() {
                       </p>
                       {t.motivoDevolucion && (
                         <p className="mt-2 text-sm text-pizarra">
-                          <span className="font-medium text-tinta">Motivo: {t.motivoDevolucion.campoEtiqueta}.</span> {t.motivoDevolucion.comentario}
+                          <span className="font-medium text-tinta">{`Motivo: ${t.motivoDevolucion.campoEtiqueta}.`}</span>
+                          <span>{` ${t.motivoDevolucion.comentario}`}</span>
                         </p>
                       )}
                     </div>
