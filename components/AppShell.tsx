@@ -233,6 +233,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             </button>
           </section>
         )}
+        <noscript>
+          <p className="border-b border-borde bg-fondo-2 px-4 py-2 text-sm text-pizarra sm:px-6 2xl:px-12">
+            La demo necesita JavaScript: los datos se crean y se guardan en tu navegador.
+          </p>
+        </noscript>
         {errorGuardado && (
           <p className="border-b border-borde bg-fondo-2 px-4 py-2 text-sm text-pizarra sm:px-6 2xl:px-12">
             Este navegador no permite guardar datos: la demo funciona, pero los cambios se perderán al recargar la página.
