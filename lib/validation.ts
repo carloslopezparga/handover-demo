@@ -2,7 +2,7 @@
 // aquí no hay ningún campo concreto, solo cómo se valida cada TIPO de campo.
 
 import { ETAPAS, buscarCampo, indiceEtapa } from "./stages";
-import { formatEuros, formatFecha, formatNumero, parseFecha, parseNumero } from "./format";
+import { formatEuros, formatFecha, formatNumero, parseFecha, parseNumero, plural } from "./format";
 import type { DefinicionCampo, EtapaId, Ficha, RespuestaSiNo, ValorCampo, Vivienda } from "./types";
 
 export interface ResultadoCampo {
@@ -111,7 +111,7 @@ export function validarCampo(def: DefinicionCampo, valor: ValorCampo, ficha: Fic
       const min = def.minElementos ?? 1;
       if (l.length === 0) return { completo: false, vacio: true };
       const invalidas = l.filter((u) => !esUrlImagenValida(u)).length;
-      if (invalidas > 0) return { completo: false, vacio: false, error: `${invalidas} URL no válida` };
+      if (invalidas > 0) return { completo: false, vacio: false, error: plural(invalidas, "URL no válida", "URL no válidas") };
       if (l.length < min) {
         const faltan = min - l.length;
         return { completo: false, vacio: false, error: `${l.length} de ${min}: falta${faltan === 1 ? "" : "n"} ${faltan} foto${faltan === 1 ? "" : "s"}` };
@@ -230,7 +230,7 @@ export function textoValor(def: DefinicionCampo, valor: ValorCampo | undefined):
       return l.map((x) => def.opciones?.find((o) => o.valor === x)?.etiqueta ?? x).join(", ");
     }
     case "fotos":
-      return `${lista(valor).length} fotos`;
+      return plural(lista(valor).length, "foto");
     default:
       return String(valor);
   }

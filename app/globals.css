@@ -99,6 +99,11 @@ html {
   }
 }
 
+/* Con una ventana abierta, lo de detrás no se desplaza */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-fondo);
   color: var(--color-tinta);

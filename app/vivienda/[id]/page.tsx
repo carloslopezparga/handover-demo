@@ -21,15 +21,11 @@ import { useStore } from "@/lib/store";
 import type { EtapaId, Traspaso, Vivienda } from "@/lib/types";
 import { camposPendientes, devolucionPendiente } from "@/lib/validation";
 
-/** Qué etapas se muestran desplegadas al abrir la ficha. */
-function abiertaPorDefecto(v: Vivienda, etapaId: EtapaId): boolean {
-  if (v.etapa === "traspasada") return etapaId === "firma";
-  const i = indiceEtapa(etapaId);
-  const actual = indiceEtapa(v.etapa);
-  if (i === actual) return true;
-  if (i > actual) return false;
-  // Etapas anteriores: solo si tienen algo pendiente o el campo devuelto por Reformas.
-  return camposPendientes(v).some((p) => p.etapaId === etapaId);
+/** Qué etapas se muestran desplegadas al abrir la ficha y al llegar a otra etapa. */
+function desplegadasAlLlegar(v: Vivienda): EtapaId[] {
+  if (v.etapa === "traspasada") return ["firma"];
+  // La actual y, de las anteriores, solo las que tienen algo pendiente o el campo devuelto por Reformas.
+  return [...new Set([v.etapa, ...camposPendientes(v).map((p) => p.etapaId)])];
 }
 
 export default function FichaPage() {
@@ -57,14 +53,17 @@ export default function FichaPage() {
 function FichaVivienda({ vivienda: v }: { vivienda: Vivienda }) {
   const { traspasos, modoPiloto, actualizarCampo, avanzarEtapa, marcarDevolucionRevisada } = useStore();
   const notificar = useNotificar();
-  // Etapas que la persona ha abierto o cerrado a mano (si no, se usa abiertaPorDefecto).
-  const [manual, setManual] = useState<Partial<Record<EtapaId, boolean>>>({});
+  // Se decide al llegar a cada etapa y, a partir de ahí, solo cambia si alguien pliega o despliega. Si
+  // se mirara a cada letra, la sección se cerraría en cuanto su último campo fuera válido: a mitad de
+  // escribir «72,5», con «72».
+  const [desplegadas, setDesplegadas] = useState({ en: v.etapa, etapas: desplegadasAlLlegar(v) });
+  if (desplegadas.en !== v.etapa) setDesplegadas({ en: v.etapa, etapas: desplegadasAlLlegar(v) });
   // Se acaba de firmar desde esta pantalla: se muestra el estado de éxito animado.
   const [recienFirmada, setRecienFirmada] = useState(false);
 
   const irACampo = useCallback((clave: string) => {
     const etapa = buscarCampo(clave)?.etapa.id;
-    if (etapa) setManual((m) => ({ ...m, [etapa]: true }));
+    if (etapa) setDesplegadas((d) => (d.etapas.includes(etapa) ? d : { ...d, etapas: [...d.etapas, etapa] }));
     // Espera a que la sección se despliegue antes de hacer scroll.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -90,30 +89,31 @@ function FichaVivienda({ vivienda: v }: { vivienda: Vivienda }) {
     const anterior = v.etapa;
     const r = avanzarEtapa(v.id);
     if (!r.ok) {
-      notificar({ titulo: "No se puede avanzar todavía", descripcion: `Faltan ${plural(r.pendientes.length, "campo")} obligatorios.`, tipo: "aviso" });
+      const n = r.pendientes.length;
+      notificar({ titulo: "No se puede avanzar todavía", descripcion: `${n === 1 ? "Falta" : "Faltan"} ${plural(n, "campo obligatorio", "campos obligatorios")}.`, tipo: "aviso" });
       return;
     }
-    setManual({});
     if (r.traspaso) {
       setRecienFirmada(true);
       anunciarLlegada(v.id);
       notificar({
         titulo: "Traspaso enviado a reformas · aviso enviado al coordinador",
-        descripcion: `${r.traspaso.id} · ${v.ficha.direccion as string}`,
+        descripcion: `${r.traspaso.id} · ${(v.ficha.direccion as string) || "Sin dirección"}`,
         accion: { etiqueta: "Ver en la bandeja de Reformas", href: `/reformas/${r.traspaso.id}` },
       });
       window.scrollTo({ top: 0, behavior: comportamientoScroll() });
       return;
     }
+    const huecos = r.conPendientes.length;
     notificar({
-      titulo: `${NOMBRE_ESTADO[anterior]} completada: ahora en ${NOMBRE_ESTADO[r.hasta]}`,
+      titulo: huecos > 0 ? `Ahora en ${NOMBRE_ESTADO[r.hasta]}, con huecos` : `${NOMBRE_ESTADO[anterior]} completada: ahora en ${NOMBRE_ESTADO[r.hasta]}`,
       descripcion:
-        r.conPendientes.length > 0
-          ? `Modo piloto: se registran ${plural(r.conPendientes.length, "campo")} pendientes.`
+        huecos > 0
+          ? `Modo piloto: se ${huecos === 1 ? "registra" : "registran"} ${plural(huecos, "campo pendiente", "campos pendientes")}.`
           : r.hasta === "firma"
             ? "Completa los datos de firma para enviar el traspaso."
             : "Completa los campos obligatorios de la nueva etapa.",
-      tipo: r.conPendientes.length > 0 ? "aviso" : "exito",
+      tipo: huecos > 0 ? "aviso" : "exito",
     });
     if (r.hasta !== "traspasada") {
       const siguiente = r.hasta;
@@ -172,8 +172,10 @@ function FichaVivienda({ vivienda: v }: { vivienda: Vivienda }) {
                 numero={i + 1}
                 estado={estadoPaso(v, etapa.id)}
                 vivienda={v}
-                abierta={manual[etapa.id] ?? abiertaPorDefecto(v, etapa.id)}
-                onAlternar={() => setManual((m) => ({ ...m, [etapa.id]: !(m[etapa.id] ?? abiertaPorDefecto(v, etapa.id)) }))}
+                abierta={desplegadas.etapas.includes(etapa.id)}
+                onAlternar={() =>
+                  setDesplegadas((d) => ({ ...d, etapas: d.etapas.includes(etapa.id) ? d.etapas.filter((e) => e !== etapa.id) : [...d.etapas, etapa.id] }))
+                }
                 onCambio={(clave, valor) => actualizarCampo(v.id, clave, valor)}
                 soloLectura={soloLectura}
                 campoDevuelto={campoDevuelto}
@@ -217,7 +219,12 @@ function AlertaDevolucion({ vivienda, pendiente, onIrCampo, onRevisada }: { vivi
     );
   }
   return (
-    <section className="animar-entrada relative mb-8 overflow-hidden rounded-xl border border-azul/30 bg-superficie p-4 pl-5 shadow-suave sm:p-6 sm:pl-7" role="alert">
+    // Si el motivo no es un campo («Otro motivo»), la lista de lo que falta trae hasta aquí.
+    <section
+      id={existeCampo ? undefined : `campo-${d.campo}`}
+      className="animar-entrada relative mb-8 overflow-hidden rounded-xl border border-azul/30 bg-superficie p-4 pl-5 shadow-suave sm:p-6 sm:pl-7"
+      role="alert"
+    >
       <span className="absolute inset-y-0 left-0 w-1 bg-azul" aria-hidden />
       <p className="flex flex-wrap items-center gap-x-2 text-[13px] font-semibold text-azul">
         <CornerUpLeft className="size-3.5" aria-hidden />

@@ -7,6 +7,7 @@ import { formatEuros, formatNumero, hoyISO, parseNumero } from "@/lib/format";
 import type { DefinicionCampo, Ficha, RespuestaSiNo, ValorCampo } from "@/lib/types";
 import { textoValor, validarCampo } from "@/lib/validation";
 import { CLASE_INPUT, claseBoton, Estado, IconoCompleto, MarcaObligatorio } from "../ui";
+import { elegirConFlechas } from "../teclado";
 import { CampoFotos } from "./CampoFotos";
 
 const TIPOS_GRUPO: DefinicionCampo["tipo"][] = ["siNo", "siNoComentario", "valoracion", "multiSeleccion", "casillas"];
@@ -155,13 +156,13 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
       );
 
     case "siNo":
-      return <SelectorSiNo id={id} valor={texto} onCambio={onCambio} etiqueta={def.etiqueta} />;
+      return <SelectorSiNo id={id} def={def} valor={texto} onCambio={onCambio} describedBy={describedBy} />;
 
     case "siNoComentario": {
       const r = (valor as RespuestaSiNo | null) ?? { respuesta: "", comentario: "" };
       return (
         <div className="space-y-3">
-          <SelectorSiNo id={id} valor={r.respuesta} onCambio={(v) => onCambio({ ...r, respuesta: v as RespuestaSiNo["respuesta"] })} etiqueta={def.etiqueta} />
+          <SelectorSiNo id={id} def={def} valor={r.respuesta} onCambio={(v) => onCambio({ ...r, respuesta: v as RespuestaSiNo["respuesta"] })} describedBy={describedBy} />
           <textarea
             aria-label={`Comentario: ${def.etiqueta}`}
             aria-invalid={invalido}
@@ -180,7 +181,14 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
       const n = parseNumero(texto);
       return (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-          <div role="radiogroup" aria-label={def.etiqueta} className="grid w-full grid-cols-5 rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave sm:w-auto sm:min-w-72">
+          <div
+            role="radiogroup"
+            aria-label={def.etiqueta}
+            aria-required={def.obligatorio}
+            aria-describedby={describedBy}
+            onKeyDown={elegirConFlechas}
+            className="grid w-full grid-cols-5 rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave sm:w-auto sm:min-w-72"
+          >
             {[1, 2, 3, 4, 5].map((i) => (
               <button
                 key={i}
@@ -188,6 +196,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
                 type="button"
                 role="radio"
                 aria-checked={n === i}
+                tabIndex={i === (n ?? 1) ? 0 : -1}
                 onClick={() => onCambio(i)}
                 className={`${CLASE_SEGMENTO} tabular-nums ${n === i ? "bg-tinta text-white" : "text-tinta hover:bg-fondo-2"}`}
               >
@@ -213,7 +222,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
     case "multiSeleccion": {
       const lista = Array.isArray(valor) ? valor : [];
       return (
-        <div className="flex flex-wrap gap-2" role="group" aria-label={def.etiqueta}>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={def.etiqueta} aria-describedby={describedBy}>
           {def.opciones?.map((o, i) => {
             const activo = lista.includes(o.valor);
             return (
@@ -239,7 +248,7 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
     case "casillas": {
       const lista = Array.isArray(valor) ? valor : [];
       return (
-        <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-8" role="group" aria-label={def.etiqueta} aria-describedby={describedBy}>
           {def.opciones?.map((o, i) => (
             <label key={o.valor} className="flex cursor-pointer items-center gap-3 text-[15px] text-tinta">
               <input
@@ -257,13 +266,20 @@ function Entrada({ def, valor, onCambio, id, invalido, describedBy }: PropsEntra
     }
 
     case "fotos":
-      return <CampoFotos id={id} valor={Array.isArray(valor) ? valor : []} onCambio={onCambio} minimo={def.minElementos ?? 1} />;
+      return <CampoFotos id={id} valor={Array.isArray(valor) ? valor : []} onCambio={onCambio} minimo={def.minElementos ?? 1} describedBy={describedBy} />;
   }
 }
 
-function SelectorSiNo({ id, valor, onCambio, etiqueta }: { id: string; valor: string; onCambio: (v: string) => void; etiqueta: string }) {
+function SelectorSiNo({ id, def, valor, onCambio, describedBy }: { id: string; def: DefinicionCampo; valor: string; onCambio: (v: string) => void; describedBy?: string }) {
   return (
-    <div role="radiogroup" aria-label={etiqueta} className="inline-flex rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave">
+    <div
+      role="radiogroup"
+      aria-label={def.etiqueta}
+      aria-required={def.obligatorio}
+      aria-describedby={describedBy}
+      onKeyDown={elegirConFlechas}
+      className="inline-flex rounded-lg border border-borde-fuerte bg-superficie p-0.5 shadow-suave"
+    >
       {[
         { v: "si", e: "Sí" },
         { v: "no", e: "No" },
@@ -274,6 +290,7 @@ function SelectorSiNo({ id, valor, onCambio, etiqueta }: { id: string; valor: st
           type="button"
           role="radio"
           aria-checked={valor === o.v}
+          tabIndex={o.v === (valor || "si") ? 0 : -1}
           onClick={() => onCambio(o.v)}
           className={`${CLASE_SEGMENTO} min-w-20 ${valor === o.v ? "bg-tinta text-white" : "text-tinta hover:bg-fondo-2"}`}
         >

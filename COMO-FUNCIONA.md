@@ -30,6 +30,7 @@ Cada vivienda tiene **una sola ficha** que se va rellenando etapa a etapa. Para 
 
 - `AppShell.tsx`: la barra lateral oscura (en móvil, una cabecera oscura) con la marca, el menú, el interruptor de **Modo piloto** y el botón **Reiniciar demo**.
 - `ui.tsx`: botones, estados con punto de color (o check si está completo), progreso por segmentos, check de éxito animado, estados vacíos (con ilustración) y esqueletos de carga. Así todo tiene el mismo aspecto.
+- `teclado.ts`: las flechas del teclado en los grupos de opciones (Sí / No, la nota de 1 a 5) y en las pestañas.
 - `movimiento.ts`: respeta la opción «reducir movimiento» del sistema y recuerda qué vivienda se acaba de firmar para animar su llegada a «Traspasadas».
 - `Notificaciones.tsx`: los avisos que aparecen abajo (p. ej. «Traspaso enviado a reformas»).
 - `Dialogo.tsx`: las ventanas emergentes (nueva vivienda, devolver a Supply, reiniciar).
@@ -46,6 +47,13 @@ Cada vivienda tiene **una sola ficha** que se va rellenando etapa a etapa. Para 
 - `store.tsx`: la **memoria** de la app y las acciones (crear vivienda, avanzar, firmar, aceptar, devolver...). Lo guarda todo en el navegador.
 - `metrics.ts`: calcula los números del panel de métricas.
 - `format.ts`: muestra importes, números y fechas al estilo español (185.000 €, 6,4 %, 19 oct 2026).
+
+### `tests/` · las comprobaciones
+
+- `reglas.test.ts` (`npm test`): qué cuenta como completo en cada tipo de campo, qué bloquea el avance y cómo salen las métricas.
+- `navegador.mjs` (`npm run test:navegador`, después de `npm run build`): abre la demo en un Chrome de verdad y sigue el guion de [`DEMO.md`](DEMO.md), clic a clic. Si algo de lo que promete el guion deja de pasar, falla.
+
+GitHub pasa las dos con cada cambio.
 
 ## Cómo viajan los datos
 

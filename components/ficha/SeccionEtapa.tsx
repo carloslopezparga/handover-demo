@@ -35,7 +35,7 @@ export function SeccionEtapa({ etapa, numero, estado, vivienda, abierta, onAlter
   let detalle = etapa.descripcion;
   let claseDetalle = "text-secundario-fondo";
   if (estado === "completada") {
-    detalle = conPendientes ? "Completada con datos pendientes" : salida ? `Completada el ${formatFecha(salida.fecha)}` : "Completada";
+    detalle = conPendientes ? "Superada con datos pendientes" : salida ? `Completada el ${formatFecha(salida.fecha)}` : "Completada";
     if (conPendientes) claseDetalle = "font-medium text-azul";
   }
 

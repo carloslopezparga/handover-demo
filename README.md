@@ -52,7 +52,7 @@ npm install
 npm run dev
 ```
 
-It opens at `http://localhost:3000`. `npm run build` compiles it and checks the types; `npm run lint` runs ESLint. The sample data lives in your browser's `localStorage`, so each browser has its own copy; *Reiniciar demo* puts it back.
+It opens at `http://localhost:3000`. `npm run build` compiles it and checks the types; `npm run lint` runs ESLint. `npm test` checks the rules of the file, and `npm run test:navegador`, once built, walks through the demo in a real Chrome following its script. The sample data lives in your browser's `localStorage`, so each browser has its own copy; *Reiniciar demo* puts it back.
 
 ## More
 
