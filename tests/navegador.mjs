@@ -213,12 +213,11 @@ const pruebas = {
     await p.goto(SITIO);
     await p.locator("[data-vivienda]").first().waitFor();
     await p.emulateMedia({ media: "print", reducedMotion: "reduce" });
+    await p.waitForFunction(() => getComputedStyle(document.querySelector("h1")).color.match(/\d+/g).slice(0, 3).every((v) => v < 60));
     const visto = await p.evaluate(() => ({
-      titulo: getComputedStyle(document.querySelector("h1")).color.match(/\d+/g).slice(0, 3).map(Number),
       ancho: Math.max(...[...document.querySelectorAll("[data-columna]")].map((c) => c.getBoundingClientRect().right)) <= innerWidth,
       cabecera: document.querySelector("header.sobre-oscuro").getClientRects().length,
     }));
-    assert.ok(visto.titulo.every((v) => v < 60), "el título, oscuro");
     assert.ok(visto.ancho, "las seis columnas dentro de la hoja");
     assert.equal(visto.cabecera, 0, "la cabecera fija no se imprime");
   },
