@@ -3,8 +3,8 @@
 //
 // Sigue el guion de DEMO.md paso a paso, para que lo que promete sea lo que sale, y después repite
 // lo que alguna vez falló: escribir en la ventana de alta, un decimal en el campo devuelto, el modo
-// piloto con un solo hueco, una devolución sin campo, una dirección que no existe y los grupos de
-// opciones con el teclado.
+// piloto con un solo hueco, una devolución sin campo, una dirección que no existe, los grupos de
+// opciones con el teclado y lo elegido con el contraste alto de Windows.
 // Y todo otra vez con la página traducida por el navegador, que es como la abre quien no lee español:
 // el traductor cambia cada texto por otro elemento, y a React se le escapaban (tests/traductor.js).
 // Usa el Chrome instalado (o el de CHROME_PATH). Con NAVEGADOR=firefox, el Firefox de Playwright:
@@ -195,6 +195,17 @@ const pruebas = {
     await p.keyboard.press("ArrowLeft");
     assert.equal(await foco(), "Devueltos1 true");
     assert.equal(await p.getByRole("tabpanel", { name: /Devueltos/ }).getByRole("listitem").count(), 1);
+  },
+
+  async "con el contraste alto de Windows se ve lo elegido"(p) {
+    await p.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    await p.goto(`${SITIO}/vivienda/VIV-1017`);
+    const partida = (nombre) => p.getByRole("button", { name: nombre, exact: true });
+    await partida("Cocina").click();
+    const fondo = (e) => e.evaluate((x) => getComputedStyle(x).backgroundColor);
+    assert.notEqual(await fondo(partida("Cocina")), await fondo(partida("Baños")), "la partida elegida");
+    const menu = p.getByRole("navigation").getByRole("link");
+    assert.notEqual(await fondo(menu.filter({ hasText: "Embudo" }).first()), await fondo(menu.filter({ hasText: "Métricas" }).first()), "el apartado abierto");
   },
 };
 

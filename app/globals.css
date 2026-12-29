@@ -388,3 +388,57 @@ body {
     animation: none !important;
   }
 }
+
+/* Contraste alto de Windows: el sistema quita los fondos, y con ellos lo elegido, los avances y los puntos de estado */
+@media (forced-colors: active) {
+  /* Lo que los gráficos toman de la paleta */
+  :root {
+    --color-superficie: Canvas;
+    --color-fondo-2: color-mix(in srgb, CanvasText 20%, Canvas);
+    --color-borde-fuerte: CanvasText;
+  }
+
+  :is([aria-pressed="true"], [aria-checked="true"], [role="tab"][aria-selected="true"], nav a[aria-current="page"]) {
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  :is([aria-pressed="true"], [role="tab"][aria-selected="true"], nav a[aria-current="page"]) * {
+    color: inherit;
+    background-color: transparent;
+  }
+
+  /* Los iconos, del color del texto que acompañan */
+  svg {
+    color: inherit;
+  }
+
+  [role="switch"] {
+    outline: 1px solid ButtonText;
+  }
+
+  [role="switch"] > span {
+    background-color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  [role="switch"][aria-checked="true"] > span {
+    background-color: HighlightText;
+  }
+
+  /* Lo hecho, un trazo grueso; lo que falta, uno fino */
+  [role="progressbar"] > span {
+    background: linear-gradient(CanvasText 0 0) 0 50% / 100% 1px no-repeat;
+    forced-color-adjust: none;
+  }
+
+  [role="progressbar"] > span > span {
+    background-color: CanvasText;
+  }
+
+  span.rounded-full:empty {
+    forced-color-adjust: none;
+  }
+}
