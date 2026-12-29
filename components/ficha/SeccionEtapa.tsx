@@ -96,7 +96,7 @@ export function SeccionEtapa({ etapa, numero, estado, vivienda, abierta, onAlter
                 Etapa bloqueada hasta completar la anterior. Puedes adelantar datos: serán obligatorios para salir de esta etapa.
               </p>
             )}
-            <div className="grid gap-x-6 gap-y-6 @lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-6 @lg:grid-cols-2">
               {etapa.campos.map((campo) => (
                 <CampoFicha
                   key={campo.clave}

@@ -388,3 +388,120 @@ body {
     animation: none !important;
   }
 }
+
+/* Contraste alto de Windows: el sistema quita los fondos, y con ellos lo elegido, los avances y los puntos de estado */
+@media (forced-colors: active) {
+  /* Lo que los gráficos toman de la paleta */
+  :root {
+    --color-superficie: Canvas;
+    --color-fondo-2: color-mix(in srgb, CanvasText 20%, Canvas);
+    --color-borde-fuerte: CanvasText;
+  }
+
+  :is([aria-pressed="true"], [aria-checked="true"], [role="tab"][aria-selected="true"], nav a[aria-current="page"]) {
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  :is([aria-pressed="true"], [role="tab"][aria-selected="true"], nav a[aria-current="page"]) * {
+    color: inherit;
+    background-color: transparent;
+  }
+
+  /* Los iconos, del color del texto que acompañan */
+  svg {
+    color: inherit;
+  }
+
+  [role="switch"] {
+    outline: 1px solid ButtonText;
+  }
+
+  [role="switch"] > span {
+    background-color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  [role="switch"][aria-checked="true"] > span {
+    background-color: HighlightText;
+  }
+
+  /* Lo hecho, un trazo grueso; lo que falta, uno fino */
+  [role="progressbar"] > span {
+    background: linear-gradient(CanvasText 0 0) 0 50% / 100% 1px no-repeat;
+    forced-color-adjust: none;
+  }
+
+  [role="progressbar"] > span > span {
+    background-color: CanvasText;
+  }
+
+  span.rounded-full:empty {
+    forced-color-adjust: none;
+  }
+}
+
+/* En papel o en PDF: tinta oscura sobre blanco, los avances con su color y nada fijo encima del texto */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  :root,
+  .sobre-oscuro {
+    color-scheme: light;
+    --color-tinta: #161615;
+    --color-tinta-2: #d9d5cd;
+    --color-pizarra: #3a3835;
+    --color-fondo: #ffffff;
+    --color-fondo-2: #e4e0d8;
+    --color-superficie: #ffffff;
+    --color-borde: #d9d5cd;
+    --color-borde-fuerte: #b9b3a8;
+    --color-secundario: #57534c;
+    --color-secundario-fondo: #57534c;
+    --color-acento: #8a5f10;
+    --color-acento-hover: #6d4a08;
+    --color-acento-claro: #f7ecd5;
+    --color-completo: #4c6b4f;
+    --color-piloto: #a34c14;
+    --shadow-suave: none;
+    --shadow-elevacion: none;
+  }
+
+  aside.sobre-oscuro,
+  header.sobre-oscuro,
+  .fixed {
+    display: none !important;
+  }
+
+  [role="progressbar"],
+  [aria-pressed="true"],
+  [aria-checked="true"],
+  .rounded-full {
+    print-color-adjust: exact;
+  }
+
+  li,
+  section {
+    break-inside: avoid;
+  }
+
+  /* El hueco de la barra fija del móvil ya no hace falta, y el embudo cabe en dos filas */
+  main,
+  main > div {
+    padding-bottom: 0;
+  }
+
+  .desplazable {
+    overflow: visible;
+  }
+
+  .desplazable > :has(> [data-columna]) {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

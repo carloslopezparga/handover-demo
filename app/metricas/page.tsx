@@ -66,7 +66,7 @@ export default function MetricasPage() {
     <>
       <TituloPagina antetitulo="Supply → Reformas" titulo="Métricas" descripcion="Calidad del traspaso y estado del embudo, calculados en tiempo real con los datos de la demo." />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <Tarjeta className="animar-entrada p-6 shadow-suave sm:p-8" style={retraso(60)}>
           <Etiqueta>Traspasos completos a la primera</Etiqueta>
           <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-2">
@@ -105,7 +105,7 @@ export default function MetricasPage() {
 
         <Tarjeta className="animar-entrada flex flex-col p-6 shadow-suave sm:p-8" style={retraso(120)}>
           <Etiqueta>Tiempo medio firma → traspaso</Etiqueta>
-          <p className="mt-3 font-display text-[56px] leading-none font-semibold tracking-[-0.02em] text-acento tabular-nums sm:text-[64px]">
+          <p className="mt-3 font-display text-[min(56px,14.4vw)] leading-none font-semibold tracking-[-0.02em] text-acento tabular-nums sm:text-[64px]">
             {m.tiempoMedioFirmaTraspasoMs == null ? "—" : formatDuracion(m.tiempoMedioFirmaTraspasoMs)}
           </p>
           <p className="mt-3 text-[15px] text-pizarra">El traspaso se genera automáticamente al firmar.</p>

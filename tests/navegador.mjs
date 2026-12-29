@@ -3,8 +3,8 @@
 //
 // Sigue el guion de DEMO.md paso a paso, para que lo que promete sea lo que sale, y después repite
 // lo que alguna vez falló: escribir en la ventana de alta, un decimal en el campo devuelto, el modo
-// piloto con un solo hueco, una devolución sin campo, una dirección que no existe y los grupos de
-// opciones con el teclado.
+// piloto con un solo hueco, una devolución sin campo, una dirección que no existe, los grupos de
+// opciones con el teclado, la página ampliada, lo elegido con el contraste alto de Windows y en papel.
 // Y todo otra vez con la página traducida por el navegador, que es como la abre quien no lee español:
 // el traductor cambia cada texto por otro elemento, y a React se le escapaban (tests/traductor.js).
 // Usa el Chrome instalado (o el de CHROME_PATH). Con NAVEGADOR=firefox, el Firefox de Playwright:
@@ -195,6 +195,40 @@ const pruebas = {
     await p.keyboard.press("ArrowLeft");
     assert.equal(await foco(), "Devueltos1 true");
     assert.equal(await p.getByRole("tabpanel", { name: /Devueltos/ }).getByRole("listitem").count(), 1);
+  },
+
+  async "ampliada en el móvil, nada se sale de lado"(p) {
+    await p.setViewportSize({ width: 280, height: 800 });
+    for (const ruta of ["/", "/vivienda/VIV-1017", "/reformas", "/metricas"]) {
+      await p.goto(SITIO + ruta);
+      await p.getByRole("heading", { level: 1 }).waitFor();
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, ruta);
+    }
+  },
+
+  async "con el contraste alto de Windows se ve lo elegido"(p) {
+    await p.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    await p.goto(`${SITIO}/vivienda/VIV-1017`);
+    const partida = (nombre) => p.getByRole("button", { name: nombre, exact: true });
+    await partida("Cocina").click();
+    const fondo = (e) => e.evaluate((x) => getComputedStyle(x).backgroundColor);
+    assert.notEqual(await fondo(partida("Cocina")), await fondo(partida("Baños")), "la partida elegida");
+    const menu = p.getByRole("navigation").getByRole("link");
+    assert.notEqual(await fondo(menu.filter({ hasText: "Embudo" }).first()), await fondo(menu.filter({ hasText: "Métricas" }).first()), "el apartado abierto");
+  },
+
+  async "en papel, tinta oscura, el embudo entero y nada fijo encima"(p) {
+    await p.setViewportSize({ width: 704, height: 1000 });
+    await p.goto(SITIO);
+    await p.locator("[data-vivienda]").first().waitFor();
+    await p.emulateMedia({ media: "print", reducedMotion: "reduce" });
+    await p.waitForFunction(() => getComputedStyle(document.querySelector("h1")).color.match(/\d+/g).slice(0, 3).every((v) => v < 60));
+    const visto = await p.evaluate(() => ({
+      ancho: Math.max(...[...document.querySelectorAll("[data-columna]")].map((c) => c.getBoundingClientRect().right)) <= innerWidth,
+      cabecera: document.querySelector("header.sobre-oscuro").getClientRects().length,
+    }));
+    assert.ok(visto.ancho, "las seis columnas dentro de la hoja");
+    assert.equal(visto.cabecera, 0, "la cabecera fija no se imprime");
   },
 };
 
